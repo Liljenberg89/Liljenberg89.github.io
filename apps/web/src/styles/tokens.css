@@ -32,6 +32,7 @@
   --focus-ring: 0 0 0 3px var(--color-focus);
 
   --content-width: 72rem;
+  --header-height: 3.5rem;
 }
 
 @media (prefers-color-scheme: dark) {

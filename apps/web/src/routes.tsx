@@ -9,7 +9,7 @@ export const routes: RouteObject[] = [
       {
         index: true,
         lazy: async () => ({
-          Component: (await import('./pages/HomePage')).HomePage,
+          Component: (await import('./features/home/HomePage')).HomePage,
         }),
       },
       {

@@ -13,7 +13,7 @@ Innehållskälla: `cv/FilipLiljenberg_CV.pdf` (lokal, ignoreras av git). `cv/Fil
 - [x] **T2 [frontend]: Kontroll av exempeltext före publicering**
   - Gör: skript i `apps/web/scripts/` (Node 26 kör TypeScript direkt) och `npm run check:content` i roten. Skriptet går igenom alla strängar i innehållet och avslutas med felkod om någon innehåller "lorem" eller "todo" (oavsett skiftläge), med fältets sökväg i meddelandet. Det ingår **inte** i `npm run check`.
   - Klart när: tester visar att funktionen hittar exempeltext i nästlade fält och rapporterar sökvägen, och godkänner ren data. (AC: 1)
-- [ ] **T3 [frontend]: Sidans skelett och hero**
+- [x] **T3 [frontend]: Sidans skelett och hero**
   - Gör: ändra `index.html` till `lang="en"`, med titel, meta-beskrivning och Open Graph-taggar. Byt `HomePage` mot en sida med länk för att hoppa till innehållet, en fast meny med ankarlänkar (About, Projects, Experience, Skills, Contact) och sektionsskal med `id`. Hero-sektionen visar namn, titel, tagline, "View projects" (`#projects`) och "Download CV" (`download`-attribut). Gör komponenterna under `src/features/home/`.
   - Klart när: komponenttester hittar rubriken med namnet, CV-länken med `download` och rätt `href`, menylänkar som matchar sektionernas `id` och länken för att hoppa till innehållet. (AC: 2, 3, 6)
 - [ ] **T4 [frontend]: About, Experience & Education och Skills**

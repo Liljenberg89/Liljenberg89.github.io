@@ -1,12 +1,16 @@
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { content } from './content/content';
 import { renderRoute } from './test/render';
 
 describe('appen', () => {
   it('visar startsidan', async () => {
     renderRoute('/');
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Portfolio' }),
+      await screen.findByRole('heading', {
+        level: 1,
+        name: content.profile.name,
+      }),
     ).toBeInTheDocument();
   });
 
