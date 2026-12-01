@@ -133,6 +133,7 @@
   --header-height: 3.5rem;
   /* Minimum touch target (44 px). */
   --tap-target: 2.75rem;
+  --icon-size: 1.25rem;
   --photo-size: 10rem;
   --timeline-dot: 0.625rem;
   --skill-group-min: 12rem;

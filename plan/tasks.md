@@ -43,7 +43,7 @@ Innehållskälla: `cv/FilipLiljenberg_CV.pdf` (lokal, ignoreras av git). `cv/Fil
   - Gör: färgpalett för mörkt (standard) och ljust tema med en accentfärg och AA-kontrast, en typskala och typsnitt inbäddade i sidan (t.ex. `@fontsource-variable`) med `font-display: swap`. Inga Google Fonts.
   - Klart när: tokens finns för båda teman via `data-theme`, inga hårdkodade färger finns utanför `tokens.css` och kontrastparen är dokumenterade i en kommentar med uppmätt kvot ≥ 4,5:1. (AC: 13)
   - Säkerhetsgranskning: ja
-- [ ] **T10 [frontend]: Temaväxlare**
+- [x] **T10 [frontend]: Temaväxlare**
   - Gör: standard enligt `prefers-color-scheme`. En knapp i menyn med `aria-label` växlar tema, och valet sparas i `localStorage`. Ett litet inline-skript i `index.html` sätter `data-theme` före första renderingen. Allt fungerar när `localStorage` kastar fel.
   - Klart när: tester visar att standardvalet följer systemet, att växlingen sparas och gäller nästa gång, och att inget fel uppstår när `localStorage` är otillgängligt. (AC: 12)
 - [ ] **T11 [ui]: Signaturelement i hero-sektionen**
