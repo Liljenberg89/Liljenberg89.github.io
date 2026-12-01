@@ -9,6 +9,13 @@
   --color-accent: #1d4ed8;
   --color-focus: #1d4ed8;
 
+  /* Språkfärger för projektgrafik (GitHub linguist), dekorativa */
+  --color-lang-typescript: #3178c6;
+  --color-lang-javascript: #f1e05a;
+  --color-lang-html: #e34c26;
+  --color-lang-css: #663399;
+  --color-lang-neutral: #71717a;
+
   /* Typografi */
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-size-sm: 0.875rem;

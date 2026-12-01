@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
 import { content } from '../../content/content';
+import { projects } from '../../content/projects';
 import { About } from './components/About';
 import { Hero } from './components/Hero';
+import { ProjectList } from './components/ProjectList';
 import { Section } from './components/Section';
 import { SiteHeader } from './components/SiteHeader';
 import { SkillGroups } from './components/SkillGroups';
@@ -12,6 +14,9 @@ const MAIN_ID = 'main';
 
 const sectionContent: Partial<Record<SectionInfo['id'], ReactNode>> = {
   about: <About text={content.profile.about} photo={content.profile.photo} />,
+  projects: (
+    <ProjectList projects={projects} assetBase={import.meta.env.BASE_URL} />
+  ),
   experience: <Timeline entries={content.timeline} />,
   skills: <SkillGroups groups={content.skills} />,
 };

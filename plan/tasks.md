@@ -19,7 +19,7 @@ Innehållskälla: `cv/FilipLiljenberg_CV.pdf` (lokal, ignoreras av git). `cv/Fil
 - [x] **T4 [frontend]: About, Experience & Education och Skills**
   - Gör: sektioner som renderar profiltext (och foto om det finns), en tidslinje sorterad nyast först med "Present" när `end` saknas, och grupperade kompetenser. Valfria fält döljer sitt element.
   - Klart när: komponenttester med testdata visar sortering, "Present", dolda valfria fält och alla kompetensgrupper. (AC: 3)
-- [ ] **T5 [frontend]: Projects**
+- [x] **T5 [frontend]: Projects**
   - Gör: RepoStats-schema och incheckad `src/content/repo-stats.json` för de valda repona. Projektkort med titel, beskrivning, tekniktaggar, stjärnor och språk när `repo` finns, repo- och demolänk bara när de finns, skärmbild eller genererad grafik (gradient med namn och språkfärg, neutral när `language` är `null`). Featured visas först och större. Saknar ett projekt med `repo` en post i RepoStats ska valideringen misslyckas.
   - Klart när: komponenttester täcker kort med och utan repo, demo och skärmbild, `language: null` och att featured visas först. (AC: 4)
 - [ ] **T6 [frontend]: Contact**

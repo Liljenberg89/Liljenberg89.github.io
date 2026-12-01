@@ -7,6 +7,7 @@
     "jsx": "react-jsx",
     "noEmit": true,
     "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
     "types": ["vite/client", "@testing-library/jest-dom/vitest"]
   },
   "include": ["src", "scripts", "vite.config.ts"]
