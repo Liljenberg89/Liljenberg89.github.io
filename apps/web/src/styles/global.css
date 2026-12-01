@@ -293,6 +293,16 @@ a:hover {
   fill: var(--color-border);
 }
 
+/* No pointer: JS writes --drift-x/-y in [-1, 1]; the drift box is in tokens.css. */
+.hero-field[data-drift] {
+  --pointer-x: calc(
+    var(--hero-spot-x) + var(--hero-drift-reach-x) * var(--drift-x, 0)
+  );
+  --pointer-y: calc(
+    var(--hero-spot-y) + var(--hero-drift-reach-y) * var(--drift-y, 0)
+  );
+}
+
 .hero-field-lit {
   fill: var(--color-accent);
   mask-image: radial-gradient(
@@ -300,6 +310,20 @@ a:hover {
     var(--color-text),
     transparent
   );
+}
+
+/* The lit dots breathe, only while the field is in view (data-active). */
+@keyframes hero-breathe {
+  to {
+    opacity: var(--hero-breathe-min);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-field[data-active] .hero-field-lit {
+    animation: hero-breathe var(--duration-breathe) ease-in-out infinite
+      alternate;
+  }
 }
 
 .hero-title {

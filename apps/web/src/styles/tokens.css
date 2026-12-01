@@ -123,6 +123,12 @@
   --duration-fast: 150ms;
   /* Spotlight trailing the pointer in the hero field. */
   --duration-trail: 600ms;
+  /* Pointer rest before the spotlight drifts on its own, and one loop of the drift. */
+  --hero-drift-delay: 3s;
+  --hero-drift-period: 40s;
+  /* One breath of the lit dots (half a cycle), and how far they dim. */
+  --duration-breathe: 3.5s;
+  --hero-breathe-min: 0.6;
   /* Sections fading in on scroll, and how far they travel. */
   --duration-reveal: 700ms;
   --reveal-offset: var(--space-5);
@@ -160,6 +166,9 @@
   --hero-fade-x: 75%;
   --hero-fade-y: 35%;
   --hero-fade-reach: 70%;
+  /* How far the drifting spotlight wanders from the resting spot, each way. */
+  --hero-drift-reach-x: 18%;
+  --hero-drift-reach-y: 22%;
 }
 
 /* Narrow screens: rest the spotlight in the top corner, away from the hero text. */
@@ -169,6 +178,9 @@
     --hero-spot-y: 6%;
     --hero-fade-x: 85%;
     --hero-fade-y: 10%;
+    /* Stay in the top corner, clear of the text below. */
+    --hero-drift-reach-x: 8%;
+    --hero-drift-reach-y: 5%;
   }
 }
 

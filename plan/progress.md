@@ -79,3 +79,11 @@
   - följa systemtemat när inget val är sparat (inline-skriptet sätter alltid `data-theme`)
   - ta bort `data-motion` om testerna inte behöver det
   - `og:image`
+- **T15:**
+  - **Drift:** `features/home/heroMotion.ts` (`createHeroMotion` med `start`/`stop`, och `readDuration` som läser tidstokens) styr strålkastaren. Utan pekare, och alltid vid grov pekare, skriver JS `--drift-x/-y` i [-1, 1] varje frame (Lissajous 2:3). CSS (`.hero-field[data-drift]`) räknar om dem till `--pointer-x/-y` runt viloläget med `--hero-drift-reach-x/-y`, som är litet och ligger i övre hörnet under 48rem.
+  - **Övertagande:** pekaren tar över direkt, och driften återupptas efter `--hero-drift-delay`. Ingenting hoppar, eftersom drifttiden bara räknas medan strålkastaren driver (högst 50 ms per frame) och transitionen på `--pointer-x/-y` mjukar upp bytet.
+  - **Lyssnare och mätning:** `pointermove`, `scroll` och `resize` registreras bara vid fin pekare. Mätningen av elementet (rect) sparas tills nästa scroll eller resize.
+  - **Andning:** prickarna andas via `@keyframes hero-breathe` (opacitet), bara när elementet syns (`data-active`) och utan reducerad rörelse.
+  - **Nya tokens:** `--hero-drift-delay`, `--hero-drift-period`, `--duration-breathe`, `--hero-breathe-min` och `--hero-drift-reach-x/-y`.
+  - **Tester:** `HeroField.test.tsx` köar nu animationsframes (`runFrame`) i stället för att köra dem synkront, och `stubMedia` styr både reducerad rörelse och fin pekare.
+  - **Ej verifierat:** `npm run lighthouse` nekades i loopen (`npm run build` gick igenom). Kör det manuellt före PR och prova driften i webbläsaren (ui-designer).

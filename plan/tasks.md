@@ -65,7 +65,7 @@ Innehållskälla: `cv/FilipLiljenberg_CV.pdf` (lokal, ignoreras av git). `cv/Fil
 
 Ägaren vill ha sidan "mer levande" och valde alla fyra förslagen. Gemensamma krav för T15–T18: ingen rörelse alls vid `prefers-reduced-motion: reduce`, inga nya beroenden, animera bara `transform`, `opacity` och registrerade custom properties (ingen layout), pausa när elementet inte syns, alla värden som tokens, och `npm run lighthouse` ska fortfarande ge minst 0,95 i alla kategorier (kör `npm run build` först). Följ mönstren i `HeroField.tsx`, `usePrefersReducedMotion.ts` och `useRevealOnScroll.ts`.
 
-- [ ] **T15 [ui]: Rörelse i hero utan mus**
+- [x] **T15 [ui]: Rörelse i hero utan mus**
   - Gör: när pekaren inte rört sig på en stund (och alltid på touch, alltså utan `(hover: hover) and (pointer: fine)`) driver strålkastaren i `HeroField` långsamt runt i en mjuk bana (t.ex. en Lissajous-kurva via requestAnimationFrame eller en CSS-animation av `--pointer-x/-y`) inom hero, men undviker textblocket på smala skärmar. Prickarna "andas" svagt (långsam pulsering av opacitet eller storlek på det upplysta lagret, flera sekunder per cykel). Pekarrörelse tar över direkt, och driften återupptas efter en paus utan att hoppa. Registrera `pointermove` bara vid fin pekare, och cacha `getBoundingClientRect` (uppdatera vid scroll och resize) i stället för att mäta varje frame.
   - Klart när: tester visar att driften startar utan pekare, att pekarrörelse tar över, att inget animeras vid reducerad rörelse och att inget körs när elementet är utanför bild (mockad IntersectionObserver).
 - [ ] **T16 [ui]: Intro-animation i hero**
