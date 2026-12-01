@@ -16,7 +16,7 @@ export function Hero({ profile, cvHref }: HeroProps) {
           View projects
         </a>
         <a className="button" href={cvHref} download>
-          Download CV
+          Download CV (PDF)
         </a>
       </div>
     </section>

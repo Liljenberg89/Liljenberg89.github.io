@@ -15,7 +15,7 @@ describe('startsidan', () => {
 
   it('har en CV-länk med download-attribut som pekar på PDF:en under BASE_URL', () => {
     render(<HomePage />);
-    const cvLink = screen.getByRole('link', { name: 'Download CV' });
+    const cvLink = screen.getByRole('link', { name: 'Download CV (PDF)' });
     expect(cvLink).toHaveAttribute('download');
     expect(cvLink).toHaveAttribute(
       'href',

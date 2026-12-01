@@ -6,9 +6,10 @@ export function ErrorPage() {
 
   return (
     <main className="page">
-      <h1>Något gick fel</h1>
+      <title>Something went wrong | Filip Liljenberg</title>
+      <h1>Something went wrong</h1>
       <p>
-        Ladda om sidan eller gå <Link to="/">till startsidan</Link>.
+        Reload the page or go back to the <Link to="/">home page</Link>.
       </p>
     </main>
   );

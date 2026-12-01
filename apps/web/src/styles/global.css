@@ -34,14 +34,16 @@ a {
 }
 
 :focus-visible {
-  outline: none;
+  /* Transparent, not none: forced-colors mode removes box-shadow but shows the outline. */
+  outline: 3px solid transparent;
   box-shadow: var(--focus-ring);
   border-radius: var(--radius-sm);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: var(--header-height);
+  /* Extra space: the menu can wrap to two lines on narrow screens. */
+  scroll-padding-top: calc(var(--header-height) + var(--space-5));
 }
 
 .page {
@@ -52,8 +54,10 @@ html {
   gap: var(--space-3);
 }
 
-.page:focus {
+.page:focus,
+.page:focus-visible {
   outline: none;
+  box-shadow: none;
 }
 
 .skip-link {
@@ -81,6 +85,10 @@ html {
   box-shadow: var(--shadow-sm);
 }
 
+.site-header > nav {
+  width: 100%;
+}
+
 .site-nav {
   display: flex;
   flex-wrap: wrap;
@@ -93,6 +101,8 @@ html {
 }
 
 .site-nav a {
+  display: inline-block;
+  padding-block: var(--space-2);
   color: var(--color-text);
   text-decoration: none;
 }
@@ -112,6 +122,7 @@ html {
 }
 
 .hero-tagline {
+  max-width: var(--measure);
   color: var(--color-text-muted);
 }
 
@@ -126,12 +137,25 @@ html {
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--color-accent);
   border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-accent);
+  font: inherit;
   text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--color-surface);
 }
 
 .button-primary {
   background: var(--color-accent);
   color: var(--color-bg);
+}
+
+.button-primary:hover {
+  background: var(--color-text);
+  border-color: var(--color-text);
 }
 
 .section {
@@ -337,4 +361,11 @@ html {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Readable line length for running text. */
+.about p,
+.timeline-item p,
+.project-body > p {
+  max-width: var(--measure);
 }

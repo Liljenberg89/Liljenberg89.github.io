@@ -14,7 +14,13 @@ import { sections, type SectionInfo } from './sections';
 const MAIN_ID = 'main';
 
 const sectionContent: Partial<Record<SectionInfo['id'], ReactNode>> = {
-  about: <About text={content.profile.about} photo={content.profile.photo} />,
+  about: (
+    <About
+      text={content.profile.about}
+      photo={content.profile.photo}
+      assetBase={import.meta.env.BASE_URL}
+    />
+  ),
   projects: (
     <ProjectList projects={projects} assetBase={import.meta.env.BASE_URL} />
   ),

@@ -14,13 +14,14 @@ describe('appen', () => {
     ).toBeInTheDocument();
   });
 
-  it('visar en 404-sida för okända sökvägar', async () => {
+  it('visar en engelsk 404-sida för okända sökvägar', async () => {
     renderRoute('/finns-inte');
     expect(
-      await screen.findByRole('heading', { name: 'Sidan finns inte' }),
+      await screen.findByRole('heading', { name: 'Page not found' }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: 'Till startsidan' }),
-    ).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'Back to home' })).toHaveAttribute(
+      'href',
+      '/',
+    );
   });
 });

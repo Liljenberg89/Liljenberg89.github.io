@@ -36,9 +36,11 @@
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.08);
-  --focus-ring: 0 0 0 3px var(--color-focus);
+  /* A gap in the background colour keeps the ring visible on accent-coloured buttons. */
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 5px var(--color-focus);
 
   --content-width: 72rem;
+  --measure: 65ch;
   --header-height: 3.5rem;
 }
 

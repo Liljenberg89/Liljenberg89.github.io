@@ -24,3 +24,21 @@
 - **T8:** `.github/workflows/deploy.yml` körs vid push till main, varje natt 03:17 UTC och manuellt. Stegen är check, `fetch:repos` (token bara där), `check:content`, configure-pages, build med `BASE_PATH` och upload. Deploy-jobbet (`pages: write`, `id-token: write`) körs bara från `main`. `404.html` skapas av Vite-pluginet `scripts/spa-fallback.ts` (`enforce: 'post'`, eftersom Vites HTML-plugin skapar index.html i generateBundle). `vite.config.ts` normaliserar och validerar `BASE_PATH`, och routern (`src/router.ts`) använder `BASE_URL` som basename. `vite.config.ts` ligger nu i `tsconfig.scripts.json`, eftersom den använder `process.env`.
 - Säkerhetsgranskning (security) av T8, utan kritiska, höga eller medelallvarliga fynd. Rättat: `if: refs/heads/main` på deploy och normalisering av `BASE_PATH`. Ej gjort: SHA-pinning av actions (majortaggar för first-party-actions bedöms ok för ett personligt projekt). Manuellt: kontrollera att miljön `github-pages` bara tillåter `main`.
 - Lokalt i Git Bash översätts `BASE_PATH=/x` till en Windows-sökväg. Sätt `MSYS2_ENV_CONV_EXCL=BASE_PATH` vid test. CI (Linux) påverkas inte.
+- **UI-granskning (ui-designer) före PR för leverans 1–2.** Rättat:
+  - fokusringen har ett mellanrum så att den syns på primärknappen, och en transparent outline gör att fokus syns i Windows kontrastläge
+  - 404- och felsidan är på engelska och har egen `<title>`
+  - död `pages/HomePage.tsx` är borttagen
+  - `scroll-padding` har marginal för menyn när den bryts på två rader
+  - större klickytor i menyn, och menyn ligger i linje med innehållet
+  - knappstil för "Copy email" och hover på knappar
+  - `--measure: 65ch` för brödtext
+  - fotot i About får `BASE_URL`
+  - ingen ring runt `main` efter skip-länken
+  - "Download CV (PDF)"
+- Till T9 (leverans 3): hårdkodade värden i `global.css` ska bli tokens: `line-height: 1.2`, `10rem`, `12rem` och `18rem`, kantbredder och z-index. Kort och tidslinjekant har låg kontrast mot bakgrunden (surface/bg ca 1,1:1, dekorativt), och `--shadow-sm` syns inte i mörkt tema.
+- Till T13 (leverans 3):
+  - placera "Featured"-märket efter h3
+  - använd `<time dateTime>` i tidslinjen
+  - lägg till favicon och `og:image`
+  - Contact-statusen läses inte upp igen vid ett andra klick
+- Aktiv sektion i menyn hör till T12.
