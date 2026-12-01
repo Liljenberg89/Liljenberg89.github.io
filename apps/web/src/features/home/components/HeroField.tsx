@@ -21,7 +21,7 @@ const DOT_RADIUS = 1.25;
 // Only a mouse or pen gets the follow-the-pointer mode; touch always drifts.
 const FINE_POINTER = '(hover: hover) and (pointer: fine)';
 // Fallbacks if the tokens (--hero-drift-delay/-period in tokens.css) are missing.
-const DEFAULT_IDLE_MS = 3000;
+const DEFAULT_IDLE_MS = 5000;
 const DEFAULT_PERIOD_MS = 40000;
 
 interface DotPatternProps {

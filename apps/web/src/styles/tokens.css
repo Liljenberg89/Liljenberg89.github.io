@@ -123,8 +123,10 @@
   --duration-fast: 150ms;
   /* Spotlight trailing the pointer in the hero field. */
   --duration-trail: 600ms;
+  /* Slower glide back into the drift, so the hand-over from the pointer is calm. */
+  --duration-drift-ease: 1.5s;
   /* Pointer rest before the spotlight drifts on its own, and one loop of the drift. */
-  --hero-drift-delay: 3s;
+  --hero-drift-delay: 5s;
   --hero-drift-period: 40s;
   /* One breath of the lit dots (half a cycle), and how far they dim. */
   --duration-breathe: 3.5s;

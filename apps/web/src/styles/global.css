@@ -325,6 +325,14 @@ a:hover {
   fill: var(--color-border);
 }
 
+/*
+ * Gliding back into the drift can start far from the pointer, so it eases in
+ * slower than the pointer trail. The pointer still takes over at --duration-trail.
+ */
+.hero-field[data-drift] {
+  transition-duration: var(--duration-drift-ease);
+}
+
 /* No pointer: JS writes --drift-x/-y in [-1, 1]; the drift box is in tokens.css. */
 .hero-field[data-drift] {
   --pointer-x: calc(
@@ -703,9 +711,20 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .project-card:hover::before,
-  .project-card:hover::after {
+  /* The lit edge replaces the all-accent hover border; keyboard focus keeps it. */
+  .project-card:hover:not(:has(:focus-visible)) {
+    border-color: var(--color-border-strong);
+  }
+
+  .project-card:hover::before {
     opacity: 1;
+  }
+
+  /* Without mask-composite the ring would be a solid disc over the text. */
+  @supports (mask-composite: exclude) {
+    .project-card:hover::after {
+      opacity: 1;
+    }
   }
 }
 
