@@ -52,6 +52,44 @@ export function useActiveSection(ids: readonly string[]): string | null {
     };
   }, [ids]);
 
+  const pinned = usePinnedSection(ids);
+  if (pinned) return pinned;
   if (lastInFull) return ids.at(-1) ?? null;
   return ids.find((id) => inBand.has(id)) ?? null;
+}
+
+/** Input that means the visitor scrolls on their own, not via an anchor jump. */
+const OWN_SCROLL_EVENTS = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+
+/*
+ * A clicked menu link stays marked until the visitor scrolls on their own.
+ * Otherwise a short section near the bottom (Skills) would lose to the last
+ * one being fully in view. pointerdown fires before click, so a new click
+ * clears the old choice and then sets its own.
+ */
+function usePinnedSection(ids: readonly string[]): string | null {
+  const [pinned, setPinned] = useState<string | null>(null);
+
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const link =
+        event.target instanceof Element ? event.target.closest('a') : null;
+      const id = link?.hash.slice(1);
+      if (id && ids.includes(id)) setPinned(id);
+    };
+    const release = () => setPinned(null);
+
+    document.addEventListener('click', onClick);
+    for (const type of OWN_SCROLL_EVENTS) {
+      window.addEventListener(type, release, { passive: true });
+    }
+    return () => {
+      document.removeEventListener('click', onClick);
+      for (const type of OWN_SCROLL_EVENTS) {
+        window.removeEventListener(type, release);
+      }
+    };
+  }, [ids]);
+
+  return pinned;
 }

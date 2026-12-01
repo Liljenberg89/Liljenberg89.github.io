@@ -1,4 +1,5 @@
 import { act, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { HomePage } from './HomePage';
 
@@ -118,6 +119,33 @@ describe('aktiv sektion i menyn', () => {
 
     intersect('skills', true);
     intersect('contact', true, 1);
+
+    expect(currentLinks()).toEqual(['Contact']);
+  });
+
+  it('behåller den klickade länken även när sista sektionen syns helt', async () => {
+    const intersect = stubIntersectionObserver();
+    render(<HomePage />);
+    const nav = screen.getByRole('navigation', { name: 'Main' });
+
+    await userEvent.click(within(nav).getByRole('link', { name: 'Skills' }));
+    intersect('skills', true);
+    intersect('contact', true, 1);
+
+    expect(currentLinks()).toEqual(['Skills']);
+  });
+
+  it('släpper den klickade länken när besökaren själv scrollar', async () => {
+    const intersect = stubIntersectionObserver();
+    render(<HomePage />);
+    const nav = screen.getByRole('navigation', { name: 'Main' });
+
+    await userEvent.click(within(nav).getByRole('link', { name: 'Skills' }));
+    intersect('skills', true);
+    intersect('contact', true, 1);
+    act(() => {
+      window.dispatchEvent(new WheelEvent('wheel', { deltaY: 100 }));
+    });
 
     expect(currentLinks()).toEqual(['Contact']);
   });
