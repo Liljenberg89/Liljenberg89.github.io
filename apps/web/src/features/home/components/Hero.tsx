@@ -10,10 +10,17 @@ export function Hero({ profile, cvHref }: HeroProps) {
   return (
     <section className="hero" aria-labelledby="hero-heading">
       <HeroField />
-      <h1 id="hero-heading">{profile.name}</h1>
-      <p className="hero-title">{profile.title}</p>
-      <p className="hero-tagline">{profile.tagline}</p>
-      <div className="hero-actions">
+      {/* data-intro: step in the CSS-only load cascade (global.css). */}
+      <h1 id="hero-heading" data-intro="0">
+        {profile.name}
+      </h1>
+      <p className="hero-title" data-intro="1">
+        {profile.title}
+      </p>
+      <p className="hero-tagline" data-intro="2">
+        {profile.tagline}
+      </p>
+      <div className="hero-actions" data-intro="3">
         <a className="button button-primary" href="#projects">
           View projects
         </a>

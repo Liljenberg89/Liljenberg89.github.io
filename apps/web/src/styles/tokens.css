@@ -132,6 +132,10 @@
   /* Sections fading in on scroll, and how far they travel. */
   --duration-reveal: 700ms;
   --reveal-offset: var(--space-5);
+  /* Hero rows sliding in on load: one row, the delay between rows, and the travel. */
+  --duration-intro: 500ms;
+  --intro-stagger: 100ms;
+  --intro-offset: var(--space-4);
   /* Project card lift on hover and focus. */
   --duration-lift: 200ms;
   --lift-offset: calc(-1 * var(--space-1));

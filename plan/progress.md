@@ -87,3 +87,7 @@
   - **Nya tokens:** `--hero-drift-delay`, `--hero-drift-period`, `--duration-breathe`, `--hero-breathe-min` och `--hero-drift-reach-x/-y`.
   - **Tester:** `HeroField.test.tsx` köar nu animationsframes (`runFrame`) i stället för att köra dem synkront, och `stubMedia` styr både reducerad rörelse och fin pekare.
   - **Ej verifierat:** `npm run lighthouse` nekades i loopen (`npm run build` gick igenom). Kör det manuellt före PR och prova driften i webbläsaren (ui-designer).
+- **T16:**
+  - **Kaskad:** hero-raderna (h1, titel, tagline, knappraden) har `data-intro="0..3"`. CSS sätter `--intro-step` per steg och kör `@keyframes hero-intro`: bara `translate` från `--intro-offset`, utan opacitet, med `backwards` och fördröjningen `--intro-stagger × --intro-step`. Allt ligger inom `prefers-reduced-motion: no-preference`, och totalt tar det 0,8 s.
+  - **Nya tokens:** `--duration-intro`, `--intro-stagger` och `--intro-offset`. Testet finns i `Hero.test.tsx`.
+  - **Ej verifierat:** `npm run lighthouse` nekades i loopen (`npm run build` gick igenom). Jämför LCP manuellt med ca 2,3 s före PR.

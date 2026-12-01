@@ -326,6 +326,35 @@ a:hover {
   }
 }
 
+/*
+ * Load cascade for the hero rows. Only translate, never opacity, so the h1 is
+ * painted at once and LCP is not delayed. Total: 3 staggers + one row.
+ */
+[data-intro='1'] {
+  --intro-step: 1;
+}
+
+[data-intro='2'] {
+  --intro-step: 2;
+}
+
+[data-intro='3'] {
+  --intro-step: 3;
+}
+
+@keyframes hero-intro {
+  from {
+    translate: 0 var(--intro-offset);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero [data-intro] {
+    animation: hero-intro var(--duration-intro) var(--ease-out)
+      calc(var(--intro-stagger) * var(--intro-step, 0)) backwards;
+  }
+}
+
 .hero-title {
   font-family: var(--font-display);
   font-size: var(--font-size-xl);
