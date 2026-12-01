@@ -3,9 +3,10 @@ import { Link } from 'react-router';
 export function NotFoundPage() {
   return (
     <main className="page">
-      <h1>Sidan finns inte</h1>
+      <title>Page not found | Filip Liljenberg</title>
+      <h1>Page not found</h1>
       <p>
-        <Link to="/">Till startsidan</Link>
+        <Link to="/">Back to home</Link>
       </p>
     </main>
   );

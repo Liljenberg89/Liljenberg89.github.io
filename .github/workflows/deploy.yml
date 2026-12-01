@@ -1,0 +1,80 @@
+# Bygger och publicerar sidan på GitHub Pages.
+# Körs vid push till main, varje natt (för färsk GitHub-statistik) och manuellt.
+# Ett misslyckat steg i build stoppar allt, så den publicerade sidan ligger kvar oförändrad.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * *' # 03:17 UTC, utanför jämna timmar då Actions är som mest belastat
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Installera beroenden
+        run: npm ci
+
+      - name: Typecheck, lint och test
+        run: npm run check
+
+      - name: Hämta GitHub-statistik för projekten
+        run: npm run fetch:repos
+        env:
+          # Bara det här steget får token (läsbehörighet räcker för publika repon).
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Kontrollera att ingen exempeltext finns kvar
+        run: npm run check:content
+
+      - name: Läs Pages-inställningar
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Bygg
+        run: npm run build
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: apps/web/dist
+
+  deploy:
+    needs: build
+    # workflow_dispatch kan startas från vilken branch som helst. Publicera bara från main.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicera på GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

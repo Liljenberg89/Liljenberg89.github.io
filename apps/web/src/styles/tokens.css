@@ -9,6 +9,13 @@
   --color-accent: #1d4ed8;
   --color-focus: #1d4ed8;
 
+  /* Språkfärger för projektgrafik (GitHub linguist), dekorativa */
+  --color-lang-typescript: #3178c6;
+  --color-lang-javascript: #f1e05a;
+  --color-lang-html: #e34c26;
+  --color-lang-css: #663399;
+  --color-lang-neutral: #71717a;
+
   /* Typografi */
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-size-sm: 0.875rem;
@@ -29,9 +36,12 @@
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.08);
-  --focus-ring: 0 0 0 3px var(--color-focus);
+  /* A gap in the background colour keeps the ring visible on accent-coloured buttons. */
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 5px var(--color-focus);
 
   --content-width: 72rem;
+  --measure: 65ch;
+  --header-height: 3.5rem;
 }
 
 @media (prefers-color-scheme: dark) {

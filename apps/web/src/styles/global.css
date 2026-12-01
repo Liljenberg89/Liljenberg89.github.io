@@ -34,9 +34,16 @@ a {
 }
 
 :focus-visible {
-  outline: none;
+  /* Transparent, not none: forced-colors mode removes box-shadow but shows the outline. */
+  outline: 3px solid transparent;
   box-shadow: var(--focus-ring);
   border-radius: var(--radius-sm);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Extra space: the menu can wrap to two lines on narrow screens. */
+  scroll-padding-top: calc(var(--header-height) + var(--space-5));
 }
 
 .page {
@@ -45,6 +52,304 @@ a {
   padding: var(--space-5) var(--space-3);
   display: grid;
   gap: var(--space-3);
+}
+
+.page:focus,
+.page:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 2;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  background: var(--color-bg);
+  box-shadow: var(--shadow-sm);
+}
+
+.site-header > nav {
+  width: 100%;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding: var(--space-2) var(--space-3);
+  list-style: none;
+  font-size: var(--font-size-sm);
+}
+
+.site-nav a {
+  display: inline-block;
+  padding-block: var(--space-2);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--color-accent);
+}
+
+.hero {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+}
+
+.hero-title {
+  font-size: var(--font-size-lg);
+}
+
+.hero-tagline {
+  max-width: var(--measure);
+  color: var(--color-text-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.button {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-accent);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--color-surface);
+}
+
+.button-primary {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.button-primary:hover {
+  background: var(--color-text);
+  border-color: var(--color-text);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-5);
+}
+
+.about {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.about-photo {
+  width: 10rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 48rem) {
+  .about:has(.about-photo) {
+    grid-template-columns: auto 1fr;
+  }
+}
+
+.timeline {
+  display: grid;
+  gap: var(--space-4);
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--color-surface);
+  list-style: none;
+}
+
+.timeline-item {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.timeline-meta,
+.timeline-dates {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.skill-groups {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.skill-group {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.skill-list li {
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-surface);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.project-list {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  padding: 0;
+  list-style: none;
+}
+
+.project-list > li:has(.project-card-featured) {
+  grid-column: 1 / -1;
+}
+
+.project-card {
+  display: grid;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 48rem) {
+  .project-card-featured {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.project-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.project-art {
+  display: grid;
+  place-items: center;
+  padding: var(--space-3);
+  background: linear-gradient(
+    135deg,
+    var(--project-color),
+    var(--color-surface)
+  );
+}
+
+.project-art span {
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+.project-body {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding: var(--space-4);
+}
+
+.project-badge,
+.project-stats {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.project-stats,
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.project-tech li {
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+}
+
+.contact {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.contact-email {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  overflow-wrap: anywhere;
+}
+
+.contact-status {
+  min-height: calc(var(--font-size-md) * var(--line-height));
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -56,4 +361,11 @@ a {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Readable line length for running text. */
+.about p,
+.timeline-item p,
+.project-body > p {
+  max-width: var(--measure);
 }
