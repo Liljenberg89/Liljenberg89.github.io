@@ -1,10 +1,20 @@
+import type { ReactNode } from 'react';
 import { content } from '../../content/content';
+import { About } from './components/About';
 import { Hero } from './components/Hero';
 import { Section } from './components/Section';
 import { SiteHeader } from './components/SiteHeader';
-import { sections } from './sections';
+import { SkillGroups } from './components/SkillGroups';
+import { Timeline } from './components/Timeline';
+import { sections, type SectionInfo } from './sections';
 
 const MAIN_ID = 'main';
+
+const sectionContent: Partial<Record<SectionInfo['id'], ReactNode>> = {
+  about: <About text={content.profile.about} photo={content.profile.photo} />,
+  experience: <Timeline entries={content.timeline} />,
+  skills: <SkillGroups groups={content.skills} />,
+};
 
 export function HomePage() {
   const cvHref = `${import.meta.env.BASE_URL}${content.profile.cvPdfPath}`;
@@ -18,7 +28,9 @@ export function HomePage() {
       <main id={MAIN_ID} className="page" tabIndex={-1}>
         <Hero profile={content.profile} cvHref={cvHref} />
         {sections.map((section) => (
-          <Section key={section.id} id={section.id} heading={section.heading} />
+          <Section key={section.id} id={section.id} heading={section.heading}>
+            {sectionContent[section.id]}
+          </Section>
         ))}
       </main>
     </>

@@ -16,7 +16,7 @@ Innehållskälla: `cv/FilipLiljenberg_CV.pdf` (lokal, ignoreras av git). `cv/Fil
 - [x] **T3 [frontend]: Sidans skelett och hero**
   - Gör: ändra `index.html` till `lang="en"`, med titel, meta-beskrivning och Open Graph-taggar. Byt `HomePage` mot en sida med länk för att hoppa till innehållet, en fast meny med ankarlänkar (About, Projects, Experience, Skills, Contact) och sektionsskal med `id`. Hero-sektionen visar namn, titel, tagline, "View projects" (`#projects`) och "Download CV" (`download`-attribut). Gör komponenterna under `src/features/home/`.
   - Klart när: komponenttester hittar rubriken med namnet, CV-länken med `download` och rätt `href`, menylänkar som matchar sektionernas `id` och länken för att hoppa till innehållet. (AC: 2, 3, 6)
-- [ ] **T4 [frontend]: About, Experience & Education och Skills**
+- [x] **T4 [frontend]: About, Experience & Education och Skills**
   - Gör: sektioner som renderar profiltext (och foto om det finns), en tidslinje sorterad nyast först med "Present" när `end` saknas, och grupperade kompetenser. Valfria fält döljer sitt element.
   - Klart när: komponenttester med testdata visar sortering, "Present", dolda valfria fält och alla kompetensgrupper. (AC: 3)
 - [ ] **T5 [frontend]: Projects**
