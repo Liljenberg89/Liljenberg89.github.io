@@ -42,3 +42,9 @@
   - lägg till favicon och `og:image`
   - Contact-statusen läses inte upp igen vid ett andra klick
 - Aktiv sektion i menyn hör till T12.
+- **T9 (ui-designer, interaktivt):**
+  - **Teman:** färger som `light-dark(ljus, mörk)` i `tokens.css`. `color-scheme` styr temat: `:root` är mörkt, `prefers-color-scheme: light` gäller när `data-theme` saknas, och `[data-theme='light'|'dark']` är ett explicit val. **T10 behöver bara sätta `data-theme` på `<html>`.**
+  - **Typsnitt och tokens:** Inter och Space Grotesk via `@fontsource-variable/*/wght.css` i `main.tsx`. Nya tokens för typskala (display med clamp), avstånd (`--space-section`), kanter, z-index, fokus, `--tap-target`, `--duration-fast` och `--ease-out`.
+  - **Test:** `src/styles/tokens.test.ts` kontrollerar AA-kontrast för båda teman.
+  - **Förberett för senare uppgifter:** `.hero` har `position: relative; isolation: isolate`, så T11 kan lägga ett element med `z-index: -1` bakom texten. Hover på projektkort och aktiv sektion i menyn är inte byggda (T12).
+- Säkerhetsgranskning (security) av typsnittspaketen: OK, utan skript eller transitiva beroenden och utan anrop till tredje part. Valfritt senare: importera bara latin och latin-ext för ett mindre bygge, och lägg till en rad med krediter och licens (OFL-1.1).

@@ -39,7 +39,7 @@ Innehållskälla: `cv/FilipLiljenberg_CV.pdf` (lokal, ignoreras av git). `cv/Fil
 
 ## Leverans 3: wow-känsla, tema och tillgänglighet
 
-- [ ] **T9 [ui]: Designtokens och typsnitt**
+- [x] **T9 [ui]: Designtokens och typsnitt**
   - Gör: färgpalett för mörkt (standard) och ljust tema med en accentfärg och AA-kontrast, en typskala och typsnitt inbäddade i sidan (t.ex. `@fontsource-variable`) med `font-display: swap`. Inga Google Fonts.
   - Klart när: tokens finns för båda teman via `data-theme`, inga hårdkodade färger finns utanför `tokens.css` och kontrastparen är dokumenterade i en kommentar med uppmätt kvot ≥ 4,5:1. (AC: 13)
   - Säkerhetsgranskning: ja
