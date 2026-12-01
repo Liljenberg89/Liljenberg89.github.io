@@ -9,6 +9,15 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    # Se docs/adr/0001: typescript-eslint stöder inte TS >= 6.1 och eslint-plugin-jsx-a11y
+    # inte ESLint 10 än. Ta bort reglerna när plugin-stödet finns.
+    ignore:
+      - dependency-name: typescript
+        versions: ['>= 6.1']
+      - dependency-name: eslint
+        update-types: [version-update:semver-major]
+      - dependency-name: '@eslint/js'
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /
