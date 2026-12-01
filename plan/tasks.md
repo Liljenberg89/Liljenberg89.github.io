@@ -74,7 +74,7 @@ Innehållskälla: `cv/FilipLiljenberg_CV.pdf` (lokal, ignoreras av git). `cv/Fil
 - [x] **T17 [ui]: Projektkort som följer musen**
   - Gör: ett mjukt sken i accentfärg följer pekaren över varje projektkort, och kanten lyser upp närmast pekaren (radial-gradient med `--glow-x/-y` satta från `pointermove` på kortet, högst en gång per frame). Bara vid fin pekare och utan reducerad rörelse. Texten ska behålla AA-kontrast (skenet ligger under innehållet och är svagt).
   - Klart när: tester visar att `--glow-x/-y` uppdateras vid pointermove över ett kort, att inget sätts vid reducerad rörelse eller grov pekare, och att lyssnare tas bort vid unmount.
-- [ ] **T18 [frontend]: Aktiv sektion i menyn**
+- [x] **T18 [frontend]: Aktiv sektion i menyn**
   - Gör: menyn markerar den sektion som syns (IntersectionObserver på sektionerna) med `aria-current="true"` på länken och en indikator som glider mellan länkarna (transform, eller en understrykning som tonar). Fungerar också efter ett ankarhopp. Utan rörelse vid reducerad rörelse, men markeringen syns fortfarande.
   - Klart när: tester med mockad IntersectionObserver visar att rätt länk får `aria-current` när en sektion korsar viewporten, att bara en länk är aktiv åt gången och att ingen är aktiv högst upp på sidan (i hero).
 

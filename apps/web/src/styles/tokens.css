@@ -139,6 +139,8 @@
   /* Project card lift on hover and focus. */
   --duration-lift: 200ms;
   --lift-offset: calc(-1 * var(--space-1));
+  /* Active-section underline in the menu growing in and out. */
+  --duration-indicator: 250ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   /* Layers */
@@ -154,6 +156,8 @@
   /* Minimum touch target (44 px). */
   --tap-target: 2.75rem;
   --icon-size: 1.25rem;
+  /* Gap between the active-section underline and the bottom of the menu link. */
+  --nav-indicator-inset: 0.5rem;
   --photo-size: 10rem;
   --timeline-dot: 0.625rem;
   --skill-group-min: 12rem;

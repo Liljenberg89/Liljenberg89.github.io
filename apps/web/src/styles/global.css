@@ -226,6 +226,7 @@ a:hover {
 }
 
 .site-nav a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: var(--tap-target);
@@ -233,8 +234,39 @@ a:hover {
   text-decoration: none;
 }
 
-.site-nav a:hover {
+.site-nav a:hover,
+.site-nav a[aria-current='true'] {
   color: var(--color-text);
+}
+
+/* Active section: an accent underline that grows out from the centre. */
+.site-nav a::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: var(--nav-indicator-inset);
+  height: var(--border-width-thick);
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.site-nav a[aria-current='true']::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-nav a {
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .site-nav a::after {
+    transition:
+      opacity var(--duration-indicator) var(--ease-out),
+      transform var(--duration-indicator) var(--ease-out);
+  }
 }
 
 /* Hero. Positioned and isolated so the signature element (T11) can sit behind the text. */
