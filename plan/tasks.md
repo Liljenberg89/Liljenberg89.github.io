@@ -52,7 +52,7 @@ Innehållskälla: `cv/FilipLiljenberg_CV.pdf` (lokal, ignoreras av git). `cv/Fil
 - [x] **T12 [ui]: Animationer vid scroll och hover**
   - Gör: sektioner animeras in med IntersectionObserver och CSS, och projektkort får hover- och fokuseffekter. Ingen animation med `prefers-reduced-motion`, och innehållet är synligt även utan JS-observer.
   - Klart när: tester visar att sektionerna markeras som synliga när de korsar viewporten och direkt vid reducerad rörelse. (AC: 11)
-- [ ] **T13 [ui]: Tillgänglighetsgenomgång**
+- [x] **T13 [ui]: Tillgänglighetsgenomgång**
   - Gör: axe-tester av hela sidan i båda teman (t.ex. `vitest-axe`), samt kontroll av rubrikordning, fokusordning och synlig fokusmarkering. Rätta fynden.
   - Klart när: axe-testerna rapporterar inga fel i något av temana. (AC: 13, 14)
   - Säkerhetsgranskning: ja

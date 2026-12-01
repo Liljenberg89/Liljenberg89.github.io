@@ -55,3 +55,8 @@
 - Ej gjort: temat följer inte systemet om det ändras under besöket (`data-theme` sätts alltid). Knappen har inte UI-granskats ännu (ui-designer före PR).
 - **T12:** `features/home/useRevealOnScroll.ts` ger `Section` attributet `data-reveal="pending|visible"`. Det blir `visible` första gången sektionen korsar viewporten (och observern kopplas sedan bort), och direkt vid reducerad rörelse eller när IntersectionObserver saknas. CSS döljer bara `[data-reveal='pending']` inom `prefers-reduced-motion: no-preference`. Projektkort lyfts (`translate`) och får accentkant vid hover och `:has(:focus-visible)`. Nya tokens: `--duration-reveal`, `--reveal-offset`, `--duration-lift`, `--lift-offset`.
 - Ej gjort: aktiv sektion i menyn (nämnd under T9, men inte en del av T12:s "Klart när"). Ingen ui-designer-granskning eller webbläsarprovning har gjorts i loopen (görs före PR). Inför T13: axe kör i jsdom utan IntersectionObserver, så sektionerna är `visible` där.
+- **T13 (interaktivt):**
+  - **Tester:** `src/a11y.test.tsx` kör axe-core på startsidan och 404-sidan i båda teman. `color-contrast` är avstängd, eftersom jsdom inte kan räkna färger och `tokens.test.ts` täcker kontrasten. Testet kräver att axe faktiskt körde regler. Tangentbordstester: första Tab når skip-länken, och rubrikerna kommer i ordning.
+  - **Rättat:** "Featured" står efter h3 i DOM:en och visas ovanför med `order: -1`. `<time dateTime>` används i tidslinjen. Statusen i Contact nollställs före kopiering, så den läses upp vid varje klick. Favicon finns i `public/favicon.svg`.
+  - **Ej gjort:** `og:image`, eftersom den kräver en rasterbild och en absolut URL. Görs efter första publiceringen.
+  - Säkerhetsgranskad: OK. `axe-core` är devDependency och fanns redan transitivt via jsx-a11y.

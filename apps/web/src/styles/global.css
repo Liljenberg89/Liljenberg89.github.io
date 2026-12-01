@@ -610,6 +610,8 @@ a:hover {
 }
 
 .project-badge {
+  /* After the h3 in the DOM (read after the title), shown above it. */
+  order: -1;
   color: var(--color-accent);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);

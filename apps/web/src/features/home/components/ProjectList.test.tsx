@@ -137,4 +137,13 @@ describe('ProjectList', () => {
     expect(card('Gamma').getByText('Featured')).toBeInTheDocument();
     expect(card('Beta').queryByText('Featured')).not.toBeInTheDocument();
   });
+
+  it('läser upp rubriken före "Featured"-märket', () => {
+    renderList([project({ title: 'Gamma', featured: true })]);
+    const heading = card('Gamma').getByRole('heading', { level: 3 });
+    const badge = card('Gamma').getByText('Featured');
+    expect(
+      heading.compareDocumentPosition(badge) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
 });

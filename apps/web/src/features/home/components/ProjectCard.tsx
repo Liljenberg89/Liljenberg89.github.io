@@ -49,8 +49,8 @@ export function ProjectCard({ project, assetBase }: ProjectCardProps) {
         </div>
       )}
       <div className="project-body">
-        {project.featured && <p className="project-badge">Featured</p>}
         <h3>{project.title}</h3>
+        {project.featured && <p className="project-badge">Featured</p>}
         <p>{project.description}</p>
         <ul className="project-tech" aria-label="Technologies">
           {project.tech.map((tech) => (

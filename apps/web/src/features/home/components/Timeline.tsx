@@ -51,8 +51,12 @@ export function Timeline({ entries }: TimelineProps) {
             {entry.organization} · {KIND_LABELS[entry.kind]}
           </p>
           <p className="timeline-dates">
-            {formatYearMonth(entry.start)} –{' '}
-            {entry.end ? formatYearMonth(entry.end) : 'Present'}
+            <time dateTime={entry.start}>{formatYearMonth(entry.start)}</time> –{' '}
+            {entry.end ? (
+              <time dateTime={entry.end}>{formatYearMonth(entry.end)}</time>
+            ) : (
+              'Present'
+            )}
           </p>
           {entry.description && <p>{entry.description}</p>}
         </li>
