@@ -60,3 +60,10 @@
   - **Rättat:** "Featured" står efter h3 i DOM:en och visas ovanför med `order: -1`. `<time dateTime>` används i tidslinjen. Statusen i Contact nollställs före kopiering, så den läses upp vid varje klick. Favicon finns i `public/favicon.svg`.
   - **Ej gjort:** `og:image`, eftersom den kräver en rasterbild och en absolut URL. Görs efter första publiceringen.
   - Säkerhetsgranskad: OK. `axe-core` är devDependency och fanns redan transitivt via jsx-a11y.
+- **T14 (interaktivt):**
+  - **Konfiguration:** `lighthouserc.json` kör `lhci autorun` (`npm run lighthouse`) mot `apps/web/dist`, 3 körningar i mobilläge, med `minScore` 0,95 i alla fyra kategorier. Rapporterna hamnar i `.lighthouseci/` (gitignorerad), utan uppladdning.
+  - **Workflow:** steget ligger i `deploy.yml` efter bygget och före `upload-pages-artifact`.
+  - **Resultat lokalt:** 98/100/100/100, LCP ca 2,3 s och CLS 0,001. Med `minScore` 0,99 avslutas körningen med felkod 1, alltså stoppar gränsen.
+  - **Avgränsning:** bara startsidan mäts, eftersom en 404-status alltid sänker SEO.
+  - **Begränsning:** `staticDistDir` serveras från roten. Det fungerar för user-site (`BASE_PATH` ""), men byts repot till project-site blir sökvägarna fel under lhci.
+  - Säkerhetsgranskad: OK. Inga install-skript i det nya trädet, ingen token och inga anrop till tredje part.

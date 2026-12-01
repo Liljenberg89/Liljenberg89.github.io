@@ -56,7 +56,7 @@ Innehållskälla: `cv/FilipLiljenberg_CV.pdf` (lokal, ignoreras av git). `cv/Fil
   - Gör: axe-tester av hela sidan i båda teman (t.ex. `vitest-axe`), samt kontroll av rubrikordning, fokusordning och synlig fokusmarkering. Rätta fynden.
   - Klart när: axe-testerna rapporterar inga fel i något av temana. (AC: 13, 14)
   - Säkerhetsgranskning: ja
-- [ ] **T14 [devops]: Lighthouse CI**
+- [x] **T14 [devops]: Lighthouse CI**
   - Gör: kör Lighthouse CI mot den byggda `dist/` i Pages-workflowet före publicering, i mobilläge och med krav på minst 0,95 i Performance, Accessibility, Best Practices och SEO.
   - Klart när: workflowet stoppar publiceringen om något värde understiger 0,95, och lokal körning går igenom. (AC: 15)
   - Säkerhetsgranskning: ja
