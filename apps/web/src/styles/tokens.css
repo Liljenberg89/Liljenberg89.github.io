@@ -150,6 +150,26 @@
   --project-card-min: 18rem;
   /* Radius of the lit spotlight in the hero field. */
   --hero-spot-size: 16rem;
+  /*
+   * Resting spotlight position (touch, reduced motion, before the pointer moves)
+   * and the centre/reach of the fade that softens the field's edges.
+   * The @property initial values in global.css mirror the wide-screen spot.
+   */
+  --hero-spot-x: 75%;
+  --hero-spot-y: 35%;
+  --hero-fade-x: 75%;
+  --hero-fade-y: 35%;
+  --hero-fade-reach: 70%;
+}
+
+/* Narrow screens: rest the spotlight in the top corner, away from the hero text. */
+@media (max-width: 48rem) {
+  :root {
+    --hero-spot-x: 92%;
+    --hero-spot-y: 6%;
+    --hero-fade-x: 85%;
+    --hero-fade-y: 10%;
+  }
 }
 
 /* System prefers light and the visitor has not chosen a theme. */

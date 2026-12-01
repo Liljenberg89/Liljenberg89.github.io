@@ -267,10 +267,18 @@ a:hover {
 }
 
 .hero-field {
+  --pointer-x: var(--hero-spot-x);
+  --pointer-y: var(--hero-spot-y);
   position: absolute;
   inset: 0;
   z-index: var(--z-behind);
   pointer-events: none;
+  /* On the container, so both the base and the lit dots fade out at the edges. */
+  mask-image: radial-gradient(
+    ellipse at var(--hero-fade-x) var(--hero-fade-y),
+    var(--color-text),
+    transparent var(--hero-fade-reach)
+  );
   transition:
     --pointer-x var(--duration-trail) var(--ease-out),
     --pointer-y var(--duration-trail) var(--ease-out);
@@ -283,11 +291,6 @@ a:hover {
 
 .hero-field-dots {
   fill: var(--color-border);
-  mask-image: radial-gradient(
-    ellipse at 75% 35%,
-    var(--color-text),
-    transparent 70%
-  );
 }
 
 .hero-field-lit {
@@ -386,6 +389,14 @@ a:hover {
   .section[data-reveal='pending'] {
     opacity: 0;
     translate: 0 var(--reveal-offset);
+  }
+}
+
+/* Never print a section blank just because it was not scrolled into view. */
+@media print {
+  .section[data-reveal='pending'] {
+    opacity: 1;
+    translate: none;
   }
 }
 
@@ -549,7 +560,13 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .project-card:hover,
+  /* Hover only where it exists, so a tapped card does not stay lifted on touch. */
+  @media (hover: hover) {
+    .project-card:hover {
+      translate: 0 var(--lift-offset);
+    }
+  }
+
   .project-card:has(:focus-visible) {
     translate: 0 var(--lift-offset);
   }

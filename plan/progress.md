@@ -67,3 +67,15 @@
   - **Avgränsning:** bara startsidan mäts, eftersom en 404-status alltid sänker SEO.
   - **Begränsning:** `staticDistDir` serveras från roten. Det fungerar för user-site (`BASE_PATH` ""), men byts repot till project-site blir sökvägarna fel under lhci.
   - Säkerhetsgranskad: OK. Inga install-skript i det nya trädet, ingen token och inga anrop till tredje part.
+- **UI-granskning (ui-designer) av leverans 3**, utan blockerare. Rättat:
+  - Ellipsmasken ligger på `.hero-field`, så de upplysta prickarna klipps inte av vid hero-kanten.
+  - Strålkastarens viloläge och fadningen ligger i tokens (`--hero-spot-*`, `--hero-fade-*`) och flyttas till övre hörnet under 48rem, bort från texten (touch och reducerad rörelse).
+  - `@media print` visar sektioner som aldrig scrollats fram.
+  - Hover-lyftet på projektkort gäller bara `(hover: hover)`.
+- Kvar, valfritt:
+  - cacha `getBoundingClientRect` i HeroField
+  - registrera `pointermove` bara vid `(pointer: fine)`
+  - temaväxlaren med fast etikett och `aria-pressed`
+  - följa systemtemat när inget val är sparat (inline-skriptet sätter alltid `data-theme`)
+  - ta bort `data-motion` om testerna inte behöver det
+  - `og:image`
