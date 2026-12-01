@@ -593,6 +593,9 @@ a:hover {
 }
 
 .project-card {
+  /* Contains the glow layers below, behind the content but above the background. */
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-rows: auto 1fr;
   height: 100%;
@@ -622,6 +625,55 @@ a:hover {
 
   .project-card:has(:focus-visible) {
     translate: 0 var(--lift-offset);
+  }
+}
+
+/*
+ * Glow following the pointer (useCardGlow writes --glow-x/-y). ::before is a
+ * faint wash under the content; ::after lights a ring along the card's inner
+ * edge, strongest nearest the pointer. Only opacity is animated.
+ */
+.project-card::before,
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-lift) var(--ease-out);
+}
+
+.project-card::before {
+  z-index: var(--z-behind);
+  background: radial-gradient(
+    circle var(--card-glow-size) at var(--glow-x, 50%) var(--glow-y, 50%),
+    color-mix(
+      in srgb,
+      var(--color-accent) var(--card-glow-strength),
+      transparent
+    ),
+    transparent
+  );
+}
+
+.project-card::after {
+  padding: var(--border-width-thick);
+  background: radial-gradient(
+    circle var(--card-edge-size) at var(--glow-x, 50%) var(--glow-y, 50%),
+    var(--color-accent),
+    transparent
+  );
+  /* Keep only the padding ring: the full box minus its content box. */
+  mask:
+    linear-gradient(var(--color-text) 0 0) content-box exclude,
+    linear-gradient(var(--color-text) 0 0);
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .project-card:hover::before,
+  .project-card:hover::after {
+    opacity: 1;
   }
 }
 

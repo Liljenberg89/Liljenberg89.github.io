@@ -1,5 +1,6 @@
-import type { CSSProperties } from 'react';
+import { useRef, type CSSProperties } from 'react';
 import type { ProjectWithStats } from '../../../content/repo-stats';
+import { useCardGlow } from '../useCardGlow';
 
 interface ProjectCardProps {
   project: ProjectWithStats;
@@ -22,12 +23,15 @@ function languageColor(language: string | null | undefined): string {
 
 export function ProjectCard({ project, assetBase }: ProjectCardProps) {
   const { stats, screenshot } = project;
+  const ref = useRef<HTMLElement>(null);
+  useCardGlow(ref);
   const artStyle = {
     '--project-color': languageColor(stats?.language),
   } as CSSProperties;
 
   return (
     <article
+      ref={ref}
       className={
         project.featured ? 'project-card project-card-featured' : 'project-card'
       }

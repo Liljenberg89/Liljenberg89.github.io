@@ -71,7 +71,7 @@ Innehållskälla: `cv/FilipLiljenberg_CV.pdf` (lokal, ignoreras av git). `cv/Fil
 - [x] **T16 [ui]: Intro-animation i hero**
   - Gör: namn, titel, tagline och knappar glider in i en kort kaskad (ca 0,6–0,9 s totalt, fördröjning per rad via en custom property) när sidan laddas. Använd **bara `transform`**, ingen `opacity: 0`, så att h1 målas direkt och LCP inte fördröjs. Bara CSS, ingen JS. Ingenting vid reducerad rörelse.
   - Klart när: ett test visar att hero-raderna har intro-klassen eller attributet i rätt ordning, och Lighthouse visar att LCP inte har ökat mer än marginellt jämfört med före (ca 2,3 s lokalt).
-- [ ] **T17 [ui]: Projektkort som följer musen**
+- [x] **T17 [ui]: Projektkort som följer musen**
   - Gör: ett mjukt sken i accentfärg följer pekaren över varje projektkort, och kanten lyser upp närmast pekaren (radial-gradient med `--glow-x/-y` satta från `pointermove` på kortet, högst en gång per frame). Bara vid fin pekare och utan reducerad rörelse. Texten ska behålla AA-kontrast (skenet ligger under innehållet och är svagt).
   - Klart när: tester visar att `--glow-x/-y` uppdateras vid pointermove över ett kort, att inget sätts vid reducerad rörelse eller grov pekare, och att lyssnare tas bort vid unmount.
 - [ ] **T18 [frontend]: Aktiv sektion i menyn**

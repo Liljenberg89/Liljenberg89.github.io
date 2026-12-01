@@ -158,6 +158,14 @@
   --timeline-dot: 0.625rem;
   --skill-group-min: 12rem;
   --project-card-min: 18rem;
+  /*
+   * Project card glow under the pointer: radius and accent share of the faint
+   * wash under the text (low, so text keeps AA contrast on the tinted surface),
+   * and radius of the lit stretch of the card edge.
+   */
+  --card-glow-size: 20rem;
+  --card-glow-strength: 12%;
+  --card-edge-size: 8rem;
   /* Radius of the lit spotlight in the hero field. */
   --hero-spot-size: 16rem;
   /*
