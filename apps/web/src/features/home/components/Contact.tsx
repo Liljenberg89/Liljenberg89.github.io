@@ -12,6 +12,8 @@ export function Contact({ email, githubUrl, linkedinUrl }: ContactProps) {
   const [status, setStatus] = useState<CopyStatus>('idle');
 
   async function copyEmail() {
+    // Clear first so the live region changes, and is announced again, on every click.
+    setStatus('idle');
     // `navigator.clipboard` is missing in insecure contexts and some browsers.
     const clipboard = navigator.clipboard as Clipboard | undefined;
     if (!clipboard) {

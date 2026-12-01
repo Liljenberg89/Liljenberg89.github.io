@@ -48,6 +48,21 @@ describe('Timeline', () => {
     expect(middle).not.toHaveTextContent('Present');
   });
 
+  it('märker upp datumen med <time dateTime>', () => {
+    const { container } = render(<Timeline entries={entries} />);
+    const times = [...container.querySelectorAll('time')].map((time) => [
+      time.getAttribute('datetime'),
+      time.textContent,
+    ]);
+    expect(times).toEqual([
+      ['2026-09', 'Sep 2026'],
+      ['2025-11', 'Nov 2025'],
+      ['2026-05', 'May 2026'],
+      ['2017-08', 'Aug 2017'],
+      ['2020-06', 'Jun 2020'],
+    ]);
+  });
+
   it('visar organisation och typ av post', () => {
     render(<Timeline entries={entries} />);
     const [current, , school] = renderedItems();

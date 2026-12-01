@@ -8,13 +8,27 @@
   margin: 0;
 }
 
+html {
+  background: var(--color-bg);
+  scroll-behavior: smooth;
+  /* Extra space: the menu can wrap to two lines on narrow screens. */
+  scroll-padding-top: calc(var(--header-height) + var(--space-5));
+}
+
 body {
+  min-height: 100vh;
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--font-size-md);
   line-height: var(--line-height);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 img,
@@ -24,34 +38,79 @@ video {
   max-width: 100%;
 }
 
+/* Typography */
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
+  text-wrap: balance;
+}
+
 h1 {
-  font-size: var(--font-size-xl);
-  line-height: 1.2;
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-display);
+  letter-spacing: var(--letter-spacing-display);
+}
+
+h2 {
+  font-size: var(--font-size-2xl);
+}
+
+h3 {
+  font-size: var(--font-size-lg);
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
   color: var(--color-accent);
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.2em;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+a:hover {
+  color: var(--color-accent-hover);
 }
 
 :focus-visible {
   /* Transparent, not none: forced-colors mode removes box-shadow but shows the outline. */
-  outline: 3px solid transparent;
+  outline: var(--focus-outline-width) solid transparent;
   box-shadow: var(--focus-ring);
   border-radius: var(--radius-sm);
 }
 
-html {
-  scroll-behavior: smooth;
-  /* Extra space: the menu can wrap to two lines on narrow screens. */
-  scroll-padding-top: calc(var(--header-height) + var(--space-5));
+/* Standard visually-hidden pattern: the 1px literals are part of the technique, not design values. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
+
+/* Layout */
 
 .page {
   max-width: var(--content-width);
   margin-inline: auto;
-  padding: var(--space-5) var(--space-3);
+  padding: var(--space-5) var(--space-3) var(--space-section);
   display: grid;
-  gap: var(--space-3);
+}
+
+/* 48rem = 768 px */
+@media (min-width: 48rem) {
+  .page {
+    padding-inline: var(--space-5);
+  }
 }
 
 .page:focus,
@@ -64,9 +123,12 @@ html {
   position: absolute;
   top: var(--space-2);
   left: var(--space-2);
-  z-index: 2;
+  z-index: var(--z-skip-link);
   padding: var(--space-2) var(--space-3);
   background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
   transform: translateY(-200%);
 }
 
@@ -74,107 +136,383 @@ html {
   transform: none;
 }
 
+/* Header */
+
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 1;
+  z-index: var(--z-header);
   min-height: var(--header-height);
   display: flex;
   align-items: center;
   background: var(--color-bg);
-  box-shadow: var(--shadow-sm);
+  border-bottom: var(--border-width) solid var(--color-border);
 }
 
-.site-header > nav {
+/* Feature query only; the literal is not a design value. */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .site-header {
+    background: var(--color-header-bg);
+    -webkit-backdrop-filter: saturate(1.8) blur(var(--blur-header));
+    backdrop-filter: saturate(1.8) blur(var(--blur-header));
+  }
+}
+
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
   width: 100%;
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding: 0 var(--space-3);
+}
+
+@media (min-width: 48rem) {
+  .site-header-inner {
+    padding-inline: var(--space-5);
+  }
+}
+
+.site-header-inner > nav {
+  flex: 1;
 }
 
 .site-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1) var(--space-3);
-  max-width: var(--content-width);
-  margin-inline: auto;
-  padding: var(--space-2) var(--space-3);
+  gap: 0 var(--space-4);
+  padding: 0;
   list-style: none;
   font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  padding: 0;
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.theme-toggle:focus-visible {
+  border-radius: var(--radius-full);
+}
+
+.theme-toggle svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .site-nav a {
-  display: inline-block;
-  padding-block: var(--space-2);
-  color: var(--color-text);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  color: var(--color-text-muted);
   text-decoration: none;
 }
 
-.site-nav a:hover {
-  color: var(--color-accent);
+.site-nav a:hover,
+.site-nav a[aria-current='true'] {
+  color: var(--color-text);
 }
 
+/* Active section: an accent underline that grows out from the centre. */
+.site-nav a::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: var(--nav-indicator-inset);
+  height: var(--border-width-thick);
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.site-nav a[aria-current='true']::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-nav a {
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .site-nav a::after {
+    transition:
+      opacity var(--duration-indicator) var(--ease-out),
+      transform var(--duration-indicator) var(--ease-out);
+  }
+}
+
+/* Hero. Positioned and isolated so the signature element (T11) can sit behind the text. */
+
 .hero {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  gap: var(--space-3);
-  padding-block: var(--space-6);
+  gap: var(--space-4);
+  align-content: center;
+  padding-block: var(--space-section);
+}
+
+/*
+ * Signature element (HeroField.tsx). JS sets --pointer-x/-y; registering them
+ * lets the spotlight ease after the pointer with a plain transition, which the
+ * reduced-motion rule at the end of this file also switches off.
+ * Masks only read alpha, so any opaque token colour works as the mask colour.
+ */
+@property --pointer-x {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 75%;
+}
+
+@property --pointer-y {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 35%;
+}
+
+.hero-field {
+  --pointer-x: var(--hero-spot-x);
+  --pointer-y: var(--hero-spot-y);
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-behind);
+  pointer-events: none;
+  /* On the container, so both the base and the lit dots fade out at the edges. */
+  mask-image: radial-gradient(
+    ellipse at var(--hero-fade-x) var(--hero-fade-y),
+    var(--color-text),
+    transparent var(--hero-fade-reach)
+  );
+  transition:
+    --pointer-x var(--duration-trail) var(--ease-out),
+    --pointer-y var(--duration-trail) var(--ease-out);
+}
+
+.hero-field > svg {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-field-dots {
+  fill: var(--color-border);
+}
+
+/*
+ * Gliding back into the drift can start far from the pointer, so it eases in
+ * slower than the pointer trail. The pointer still takes over at --duration-trail.
+ */
+.hero-field[data-drift] {
+  transition-duration: var(--duration-drift-ease);
+}
+
+/* No pointer: JS writes --drift-x/-y in [-1, 1]; the drift box is in tokens.css. */
+.hero-field[data-drift] {
+  --pointer-x: calc(
+    var(--hero-spot-x) + var(--hero-drift-reach-x) * var(--drift-x, 0)
+  );
+  --pointer-y: calc(
+    var(--hero-spot-y) + var(--hero-drift-reach-y) * var(--drift-y, 0)
+  );
+}
+
+.hero-field-lit {
+  fill: var(--color-accent);
+  mask-image: radial-gradient(
+    circle var(--hero-spot-size) at var(--pointer-x) var(--pointer-y),
+    var(--color-text),
+    transparent
+  );
+}
+
+/* The lit dots breathe, only while the field is in view (data-active). */
+@keyframes hero-breathe {
+  to {
+    opacity: var(--hero-breathe-min);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-field[data-active] .hero-field-lit {
+    animation: hero-breathe var(--duration-breathe) ease-in-out infinite
+      alternate;
+  }
+}
+
+/*
+ * Load cascade for the hero rows. Only translate, never opacity, so the h1 is
+ * painted at once and LCP is not delayed. Total: 3 staggers + one row.
+ */
+[data-intro='1'] {
+  --intro-step: 1;
+}
+
+[data-intro='2'] {
+  --intro-step: 2;
+}
+
+[data-intro='3'] {
+  --intro-step: 3;
+}
+
+@keyframes hero-intro {
+  from {
+    translate: 0 var(--intro-offset);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero [data-intro] {
+    animation: hero-intro var(--duration-intro) var(--ease-out)
+      calc(var(--intro-stagger) * var(--intro-step, 0)) backwards;
+  }
 }
 
 .hero-title {
-  font-size: var(--font-size-lg);
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
 }
 
 .hero-tagline {
   max-width: var(--measure);
   color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
+  margin-top: var(--space-3);
 }
 
+/* Buttons */
+
 .button {
-  display: inline-block;
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-accent);
-  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target);
+  padding: 0 var(--space-4);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-full);
   background: transparent;
-  color: var(--color-accent);
+  color: var(--color-text);
   font: inherit;
+  font-weight: var(--font-weight-medium);
   text-decoration: none;
   cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
 
 .button:hover {
   background: var(--color-surface);
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+.button:focus-visible {
+  border-radius: var(--radius-full);
 }
 
 .button-primary {
   background: var(--color-accent);
-  color: var(--color-bg);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .button-primary:hover {
-  background: var(--color-text);
-  border-color: var(--color-text);
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: var(--color-on-accent);
 }
+
+/* Sections */
 
 .section {
   display: grid;
-  gap: var(--space-3);
-  padding-block: var(--space-5);
+  gap: var(--space-5);
+  padding-block: var(--space-section) 0;
+}
+
+/*
+ * Scroll reveal. Only sections that JS marked "pending" are hidden, so the
+ * content stays visible without IntersectionObserver or with reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .section[data-reveal] {
+    transition:
+      opacity var(--duration-reveal) var(--ease-out),
+      translate var(--duration-reveal) var(--ease-out);
+  }
+
+  .section[data-reveal='pending'] {
+    opacity: 0;
+    translate: 0 var(--reveal-offset);
+  }
+}
+
+/* Never print a section blank just because it was not scrolled into view. */
+@media print {
+  .section[data-reveal='pending'] {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+.section > h2 {
+  padding-top: var(--space-5);
+  border-top: var(--border-width) solid var(--color-border);
 }
 
 .about {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-5);
   align-items: start;
 }
 
+.about p {
+  font-size: var(--font-size-lg);
+}
+
 .about-photo {
-  width: 10rem;
+  width: var(--photo-size);
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
 }
 
 @media (min-width: 48rem) {
@@ -183,17 +521,40 @@ html {
   }
 }
 
+/* Timeline */
+
 .timeline {
   display: grid;
-  gap: var(--space-4);
-  padding-left: var(--space-3);
-  border-left: 2px solid var(--color-surface);
+  gap: var(--space-6);
+  margin-left: var(--space-1);
+  padding-left: var(--space-5);
+  border-left: var(--border-width-thick) solid var(--color-border-strong);
   list-style: none;
 }
 
 .timeline-item {
+  position: relative;
   display: grid;
   gap: var(--space-1);
+}
+
+/* Decorative dot, centred on the line and on the first line of the heading. */
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  top: calc(
+    var(--font-size-lg) * var(--line-height-heading) / 2 - var(--timeline-dot) /
+      2
+  );
+  left: calc(
+    -1 * var(--space-5) - var(--border-width-thick) / 2 - var(--timeline-dot) /
+      2
+  );
+  width: var(--timeline-dot);
+  height: var(--timeline-dot);
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  box-shadow: 0 0 0 var(--space-1) var(--color-bg);
 }
 
 .timeline-meta,
@@ -202,19 +563,42 @@ html {
   font-size: var(--font-size-sm);
 }
 
+.timeline-dates {
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-item p:last-child:not(.timeline-dates) {
+  margin-top: var(--space-2);
+}
+
+/* Skills */
+
 .skill-groups {
   display: grid;
-  gap: var(--space-4);
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--space-5);
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--skill-group-min)), 1fr)
+  );
 }
 
 .skill-group {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-3);
   align-content: start;
 }
 
-.skill-list {
+.skill-group h3 {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.skill-list,
+.project-tech {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
@@ -222,26 +606,24 @@ html {
   list-style: none;
 }
 
-.skill-list li {
-  padding: var(--space-1) var(--space-2);
+.skill-list li,
+.project-tech li {
+  padding: var(--space-1) var(--space-3);
   background: var(--color-surface);
-  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-full);
   font-size: var(--font-size-sm);
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
+/* Projects */
 
 .project-list {
   display: grid;
   gap: var(--space-4);
-  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, var(--project-card-min)), 1fr)
+  );
   padding: 0;
   list-style: none;
 }
@@ -251,17 +633,118 @@ html {
 }
 
 .project-card {
+  /* Contains the glow layers below, behind the content but above the background. */
+  position: relative;
+  isolation: isolate;
   display: grid;
+  grid-template-rows: auto 1fr;
   height: 100%;
   overflow: hidden;
   background: var(--color-surface);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition:
+    translate var(--duration-lift) var(--ease-out),
+    border-color var(--duration-lift) var(--ease-out);
+}
+
+/* Lift on hover, and when a link inside the card has keyboard focus. */
+.project-card:hover,
+.project-card:has(:focus-visible) {
+  border-color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hover only where it exists, so a tapped card does not stay lifted on touch. */
+  @media (hover: hover) {
+    .project-card:hover {
+      translate: 0 var(--lift-offset);
+    }
+  }
+
+  .project-card:has(:focus-visible) {
+    translate: 0 var(--lift-offset);
+  }
+}
+
+/*
+ * Glow following the pointer (useCardGlow writes --glow-x/-y). ::before is a
+ * faint wash under the content; ::after lights a ring along the card's inner
+ * edge, strongest nearest the pointer. Only opacity is animated.
+ */
+.project-card::before,
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-lift) var(--ease-out);
+}
+
+.project-card::before {
+  z-index: var(--z-behind);
+  background: radial-gradient(
+    circle var(--card-glow-size) at var(--glow-x, 50%) var(--glow-y, 50%),
+    color-mix(
+      in srgb,
+      var(--color-accent) var(--card-glow-strength),
+      transparent
+    ),
+    transparent
+  );
+}
+
+.project-card::after {
+  padding: var(--border-width-thick);
+  background: radial-gradient(
+    circle var(--card-edge-size) at var(--glow-x, 50%) var(--glow-y, 50%),
+    var(--color-accent),
+    transparent
+  );
+  /* Keep only the padding ring: the full box minus its content box. */
+  mask:
+    linear-gradient(var(--color-text) 0 0) content-box exclude,
+    linear-gradient(var(--color-text) 0 0);
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  /* The lit edge replaces the all-accent hover border; keyboard focus keeps it. */
+  .project-card:hover:not(:has(:focus-visible)) {
+    border-color: var(--color-border-strong);
+  }
+
+  .project-card:hover::before {
+    opacity: 1;
+  }
+
+  /* Without mask-composite the ring would be a solid disc over the text. */
+  @supports (mask-composite: exclude) {
+    .project-card:hover::after {
+      opacity: 1;
+    }
+  }
 }
 
 @media (min-width: 48rem) {
   .project-card-featured {
     grid-template-columns: 1fr 1fr;
+    grid-template-rows: none;
+  }
+
+  .project-card-featured .project-media {
+    height: 100%;
+  }
+
+  .project-card-featured .project-body {
+    align-content: center;
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .project-card-featured h3 {
+    font-size: var(--font-size-2xl);
   }
 }
 
@@ -285,19 +768,30 @@ html {
 .project-art span {
   padding: var(--space-1) var(--space-3);
   background: var(--color-bg);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
   font-size: var(--font-size-lg);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-heading);
 }
 
 .project-body {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-3);
   align-content: start;
   padding: var(--space-4);
 }
 
-.project-badge,
+.project-badge {
+  /* After the h3 in the DOM (read after the title), shown above it. */
+  order: -1;
+  color: var(--color-accent);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
 .project-stats {
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
@@ -310,46 +804,56 @@ html {
   gap: var(--space-3);
 }
 
-.project-tech {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  padding: 0;
-  list-style: none;
+.project-links {
+  font-weight: var(--font-weight-medium);
 }
 
 .project-tech li {
-  padding: var(--space-1) var(--space-2);
   background: var(--color-bg);
-  border-radius: var(--radius-sm);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
 }
+
+/* Contact */
 
 .contact {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
   justify-items: start;
 }
 
 .contact-email {
-  margin: 0;
-  font-size: var(--font-size-lg);
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-heading);
   overflow-wrap: anywhere;
 }
 
 .contact-status {
   min-height: calc(var(--font-size-md) * var(--line-height));
-  margin: 0;
   color: var(--color-text-muted);
 }
 
 .contact-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: var(--space-4);
   padding: 0;
-  margin: 0;
   list-style: none;
+  font-weight: var(--font-weight-medium);
+}
+
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+}
+
+/* Readable line length for running text. */
+.about p,
+.timeline-item p,
+.project-body > p:not(.project-stats, .project-links) {
+  max-width: var(--measure);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -361,11 +865,4 @@ html {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* Readable line length for running text. */
-.about p,
-.timeline-item p,
-.project-body > p {
-  max-width: var(--measure);
 }

@@ -42,3 +42,60 @@
   - lägg till favicon och `og:image`
   - Contact-statusen läses inte upp igen vid ett andra klick
 - Aktiv sektion i menyn hör till T12.
+- **T9 (ui-designer, interaktivt):**
+  - **Teman:** färger som `light-dark(ljus, mörk)` i `tokens.css`. `color-scheme` styr temat: `:root` är mörkt, `prefers-color-scheme: light` gäller när `data-theme` saknas, och `[data-theme='light'|'dark']` är ett explicit val. **T10 behöver bara sätta `data-theme` på `<html>`.**
+  - **Typsnitt och tokens:** Inter och Space Grotesk via `@fontsource-variable/*/wght.css` i `main.tsx`. Nya tokens för typskala (display med clamp), avstånd (`--space-section`), kanter, z-index, fokus, `--tap-target`, `--duration-fast` och `--ease-out`.
+  - **Test:** `src/styles/tokens.test.ts` kontrollerar AA-kontrast för båda teman.
+  - **Förberett för senare uppgifter:** `.hero` har `position: relative; isolation: isolate`, så T11 kan lägga ett element med `z-index: -1` bakom texten. Hover på projektkort och aktiv sektion i menyn är inte byggda (T12).
+- Säkerhetsgranskning (security) av typsnittspaketen: OK, utan skript eller transitiva beroenden och utan anrop till tredje part. Valfritt senare: importera bara latin och latin-ext för ett mindre bygge, och lägg till en rad med krediter och licens (OFL-1.1).
+- **T10:** `src/features/theme/` innehåller `theme.ts` (nyckeln `theme` i localStorage, sparat val före systemets, tål blockerad lagring) och `ThemeToggle.tsx` (ikonknapp med `aria-label` "Switch to light/dark theme"), som ligger i `SiteHeader` till höger om menyn (ny `.site-header-inner`). Inline-skriptet i `index.html` sätter alltid `data-theme` före första renderingen, och `theme-init.test.ts` kör det skriptet direkt ur `index.html?raw`, så skriptet och `theme.ts` kan inte glida isär obemärkt. Ny token: `--icon-size`.
+- `src/test/setup.ts` ger nu jsdom en `matchMedia` där inget matchar (mörkt tema, rörelse tillåten). T11 och T12 kan skriva över den med `vi.stubGlobal('matchMedia', ...)` och `vi.unstubAllGlobals()` i `afterEach`.
+- **T11:** `HeroField` (`features/home/components/`) ligger först i `.hero`: ett prickrutnät i två SVG-lager, där accentfärgade prickar syns i en strålkastare som följer pekaren. JS skriver bara `--pointer-x/-y` (högst en gång per frame), och mjukheten kommer från en CSS-transition på `@property`-registrerade variabler. Ingen lyssnare eller frame när elementet är utanför bild (IntersectionObserver), och vid reducerad rörelse står strålkastaren still på standardläget (`data-motion="static"`). Nya tokens: `--duration-trail`, `--z-behind`, `--hero-spot-size`.
+- Inför T12: `features/home/usePrefersReducedMotion.ts` (useSyncExternalStore, följer ändringar) kan återanvändas. Testmönster för IntersectionObserver finns i `HeroField.test.tsx` (`stubIntersectionObserver`). Elementet är inte UI-granskat eller provat i webbläsare (ui-designer före PR), t.ex. läsbarheten för hero-texten ovanpå de upplysta prickarna i mobilbredd.
+- Ej gjort: temat följer inte systemet om det ändras under besöket (`data-theme` sätts alltid). Knappen har inte UI-granskats ännu (ui-designer före PR).
+- **T12:** `features/home/useRevealOnScroll.ts` ger `Section` attributet `data-reveal="pending|visible"`. Det blir `visible` första gången sektionen korsar viewporten (och observern kopplas sedan bort), och direkt vid reducerad rörelse eller när IntersectionObserver saknas. CSS döljer bara `[data-reveal='pending']` inom `prefers-reduced-motion: no-preference`. Projektkort lyfts (`translate`) och får accentkant vid hover och `:has(:focus-visible)`. Nya tokens: `--duration-reveal`, `--reveal-offset`, `--duration-lift`, `--lift-offset`.
+- Ej gjort: aktiv sektion i menyn (nämnd under T9, men inte en del av T12:s "Klart när"). Ingen ui-designer-granskning eller webbläsarprovning har gjorts i loopen (görs före PR). Inför T13: axe kör i jsdom utan IntersectionObserver, så sektionerna är `visible` där.
+- **T13 (interaktivt):**
+  - **Tester:** `src/a11y.test.tsx` kör axe-core på startsidan och 404-sidan i båda teman. `color-contrast` är avstängd, eftersom jsdom inte kan räkna färger och `tokens.test.ts` täcker kontrasten. Testet kräver att axe faktiskt körde regler. Tangentbordstester: första Tab når skip-länken, och rubrikerna kommer i ordning.
+  - **Rättat:** "Featured" står efter h3 i DOM:en och visas ovanför med `order: -1`. `<time dateTime>` används i tidslinjen. Statusen i Contact nollställs före kopiering, så den läses upp vid varje klick. Favicon finns i `public/favicon.svg`.
+  - **Ej gjort:** `og:image`, eftersom den kräver en rasterbild och en absolut URL. Görs efter första publiceringen.
+  - Säkerhetsgranskad: OK. `axe-core` är devDependency och fanns redan transitivt via jsx-a11y.
+- **T14 (interaktivt):**
+  - **Konfiguration:** `lighthouserc.json` kör `lhci autorun` (`npm run lighthouse`) mot `apps/web/dist`, 3 körningar i mobilläge, med `minScore` 0,95 i alla fyra kategorier. Rapporterna hamnar i `.lighthouseci/` (gitignorerad), utan uppladdning.
+  - **Workflow:** steget ligger i `deploy.yml` efter bygget och före `upload-pages-artifact`.
+  - **Resultat lokalt:** 98/100/100/100, LCP ca 2,3 s och CLS 0,001. Med `minScore` 0,99 avslutas körningen med felkod 1, alltså stoppar gränsen.
+  - **Avgränsning:** bara startsidan mäts, eftersom en 404-status alltid sänker SEO.
+  - **Begränsning:** `staticDistDir` serveras från roten. Det fungerar för user-site (`BASE_PATH` ""), men byts repot till project-site blir sökvägarna fel under lhci.
+  - Säkerhetsgranskad: OK. Inga install-skript i det nya trädet, ingen token och inga anrop till tredje part.
+- **UI-granskning (ui-designer) av leverans 3**, utan blockerare. Rättat:
+  - Ellipsmasken ligger på `.hero-field`, så de upplysta prickarna klipps inte av vid hero-kanten.
+  - Strålkastarens viloläge och fadningen ligger i tokens (`--hero-spot-*`, `--hero-fade-*`) och flyttas till övre hörnet under 48rem, bort från texten (touch och reducerad rörelse).
+  - `@media print` visar sektioner som aldrig scrollats fram.
+  - Hover-lyftet på projektkort gäller bara `(hover: hover)`.
+- Kvar, valfritt:
+  - cacha `getBoundingClientRect` i HeroField
+  - registrera `pointermove` bara vid `(pointer: fine)`
+  - temaväxlaren med fast etikett och `aria-pressed`
+  - följa systemtemat när inget val är sparat (inline-skriptet sätter alltid `data-theme`)
+  - ta bort `data-motion` om testerna inte behöver det
+  - `og:image`
+- **T15:**
+  - **Drift:** `features/home/heroMotion.ts` (`createHeroMotion` med `start`/`stop`, och `readDuration` som läser tidstokens) styr strålkastaren. Utan pekare, och alltid vid grov pekare, skriver JS `--drift-x/-y` i [-1, 1] varje frame (Lissajous 2:3). CSS (`.hero-field[data-drift]`) räknar om dem till `--pointer-x/-y` runt viloläget med `--hero-drift-reach-x/-y`, som är litet och ligger i övre hörnet under 48rem.
+  - **Övertagande:** pekaren tar över direkt, och driften återupptas efter `--hero-drift-delay`. Ingenting hoppar, eftersom drifttiden bara räknas medan strålkastaren driver (högst 50 ms per frame) och transitionen på `--pointer-x/-y` mjukar upp bytet.
+  - **Lyssnare och mätning:** `pointermove`, `scroll` och `resize` registreras bara vid fin pekare. Mätningen av elementet (rect) sparas tills nästa scroll eller resize.
+  - **Andning:** prickarna andas via `@keyframes hero-breathe` (opacitet), bara när elementet syns (`data-active`) och utan reducerad rörelse.
+  - **Nya tokens:** `--hero-drift-delay`, `--hero-drift-period`, `--duration-breathe`, `--hero-breathe-min` och `--hero-drift-reach-x/-y`.
+  - **Tester:** `HeroField.test.tsx` köar nu animationsframes (`runFrame`) i stället för att köra dem synkront, och `stubMedia` styr både reducerad rörelse och fin pekare.
+  - **Ej verifierat:** `npm run lighthouse` nekades i loopen (`npm run build` gick igenom). Kör det manuellt före PR och prova driften i webbläsaren (ui-designer).
+- **T16:**
+  - **Kaskad:** hero-raderna (h1, titel, tagline, knappraden) har `data-intro="0..3"`. CSS sätter `--intro-step` per steg och kör `@keyframes hero-intro`: bara `translate` från `--intro-offset`, utan opacitet, med `backwards` och fördröjningen `--intro-stagger × --intro-step`. Allt ligger inom `prefers-reduced-motion: no-preference`, och totalt tar det 0,8 s.
+  - **Nya tokens:** `--duration-intro`, `--intro-stagger` och `--intro-offset`. Testet finns i `Hero.test.tsx`.
+  - **Ej verifierat:** `npm run lighthouse` nekades i loopen (`npm run build` gick igenom). Jämför LCP manuellt med ca 2,3 s före PR.
+- **T17:**
+  - **Sken:** `features/home/useCardGlow.ts` skriver `--glow-x/-y` (px från kortets hörn) på `article.project-card` vid `pointermove`, högst en gång per frame, och bara vid fin pekare och utan reducerad rörelse. Lyssnaren och en väntande frame tas bort vid unmount. Elementet mäts per frame, men bara medan pekaren rör sig över kortet.
+  - **CSS:** `::before` är ett svagt sken under innehållet (accent `--card-glow-strength` 12 %), och `::after` är en ring längs kortets innerkant som maskas med `mask … exclude`. Båda tonas in med opacitet vid `:hover`, bara i `(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)`. Kortet har nu `position: relative` och `isolation: isolate`. Nya tokens: `--card-glow-size`, `--card-glow-strength` och `--card-edge-size`. Testerna finns i `ProjectCard.test.tsx`.
+  - **Ej verifierat:** ingen provning i webbläsare och ingen Lighthouse-körning i loopen. Kontrasten på den tonade ytan är bara uppskattad för hand (cirka 5:1 för muted och accent i ljust tema). Kontrollera före PR (ui-designer).
+- **T18:**
+  - **Aktiv sektion:** `features/home/useActiveSection.ts` används i `HomePage` och skickar `activeId` till `SiteHeader`, som sätter `aria-current="true"` på en länk. Ett IntersectionObserver-band (`rootMargin -25% 0px -70% 0px`) avgör vilken sektion som läses, och den första i ordning vinner. Ovanför About (i hero) är ingen aktiv. En kort sista sektion når kanske aldrig bandet, så Contact vinner när den syns helt (ett andra observer med `threshold: 1`). Ankarhopp fungerar, eftersom observern reagerar på scrollen. Utan IntersectionObserver är ingen länk aktiv.
+  - **CSS:** en understrykning i accentfärg (`::after`) växer med `scaleX` och opacitet, och den aktiva länken får `--color-text`. Transitionen finns bara vid `no-preference`, så markeringen syns direkt vid reducerad rörelse. Nya tokens: `--duration-indicator` och `--nav-indicator-inset`. Testerna finns i `activeSection.test.tsx`.
+  - **Ej verifierat:** ingen provning i webbläsare och ingen Lighthouse-körning i loopen. Kontrollera bandets placering och understrykningen i smal meny (två rader) före PR (ui-designer).

@@ -19,10 +19,12 @@
     "check:unicode": "node scripts/check-hidden-unicode.mjs",
     "check:content": "node apps/web/scripts/check-content.ts",
     "fetch:repos": "node apps/web/scripts/fetch-repos.ts",
+    "lighthouse": "lhci autorun",
     "check": "npm run format:check && npm run check:unicode && npm run typecheck && npm run lint && npm run test"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@lhci/cli": "^0.16.1",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-jsx-a11y": "^6.10.2",

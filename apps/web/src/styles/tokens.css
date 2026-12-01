@@ -1,56 +1,219 @@
+/*
+ * Design tokens.
+ *
+ * Theme: dark is the default. Every theme-dependent colour is written once as
+ * light-dark(<light>, <dark>), and `color-scheme` decides which one is used:
+ *   :root                                          dark (default)
+ *   prefers-color-scheme: light, no data-theme     light
+ *   :root[data-theme='light' | 'dark']             explicit choice (theme toggle, T10)
+ * `color-scheme` also themes scrollbars and form controls.
+ *
+ * Contrast (WCAG 2.x relative luminance, checked in tokens.test.ts):
+ *
+ *   Pair                          Dark     Light    Required
+ *   text / bg                     17.03    19.16    4.5
+ *   text / surface                15.87    17.58    4.5
+ *   text-muted / bg                7.76     7.18    4.5
+ *   text-muted / surface           7.24     6.59    4.5
+ *   accent / bg                    7.84     6.34    4.5
+ *   accent / surface               7.31     5.81    4.5
+ *   on-accent / accent             7.84     6.50    4.5
+ *   on-accent / accent-hover      10.62     8.42    4.5
+ *   focus / bg                     7.84     6.34    3
+ *   focus / surface                7.31     5.81    3
+ *   border-strong / bg             3.78     3.56    3   (timeline line, secondary button edge)
+ *   border-strong / surface        3.52     3.27    3
+ *   border / bg                    1.61     1.41    -   (decorative card edge, paired with shadow)
+ *
+ * The translucent header (85 % bg) keeps text-muted above 5:1 even over the
+ * brightest content that can scroll beneath it.
+ */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
-  /* Färger */
-  --color-bg: #ffffff;
-  --color-surface: #f4f4f5;
-  --color-text: #18181b;
-  --color-text-muted: #52525b;
-  --color-accent: #1d4ed8;
-  --color-focus: #1d4ed8;
+  /* Colours: light-dark(light, dark) */
+  --color-bg: light-dark(#fcfcfd, #09090b);
+  --color-surface: light-dark(#f2f2f5, #131316);
+  --color-text: light-dark(#0b0b0f, #ededf0);
+  --color-text-muted: light-dark(#55555f, #a1a1aa);
+  --color-accent: light-dark(#5b3fe0, #a594ff);
+  --color-accent-hover: light-dark(#4a2fc4, #c0b4ff);
+  /* Text on accent-coloured surfaces (primary button, selection). */
+  --color-on-accent: light-dark(#ffffff, #09090b);
+  --color-focus: var(--color-accent);
+  /* Decorative edges: cards, header, pills, section rules. */
+  --color-border: light-dark(#d6d6de, #34343b);
+  /* Edges that carry meaning (timeline, button outline): at least 3:1. */
+  --color-border-strong: light-dark(#85858f, #6b6b75);
+  --color-header-bg: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  --shadow-color: light-dark(#0b0b0f14, #000000b3);
+  /* A faint top highlight makes raised surfaces readable on a near-black page. */
+  --shadow-highlight: light-dark(#ffffff00, #ffffff0f);
 
-  /* Språkfärger för projektgrafik (GitHub linguist), dekorativa */
+  /* Language colours for generated project art (GitHub linguist), decorative */
   --color-lang-typescript: #3178c6;
   --color-lang-javascript: #f1e05a;
   --color-lang-html: #e34c26;
   --color-lang-css: #663399;
   --color-lang-neutral: #71717a;
 
-  /* Typografi */
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Typography */
+  --font-sans:
+    'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display:
+    'Space Grotesk Variable', 'Inter Variable', system-ui, -apple-system,
+    'Segoe UI', Roboto, sans-serif;
+
+  --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
   --font-size-md: 1rem;
-  --font-size-lg: 1.25rem;
-  --font-size-xl: 2rem;
-  --line-height: 1.6;
+  --font-size-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --font-size-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  /* h2: 28px at 360, 40px from ~1100 px */
+  --font-size-2xl: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+  /* Hero h1: 45px at 360, 67px at 768, 96px from 1200 px */
+  --font-size-display: clamp(2.75rem, 1.5rem + 6vw, 6rem);
 
-  /* Avstånd */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height: 1.6;
+  --line-height-heading: 1.2;
+  --line-height-display: 1.02;
+  --letter-spacing-display: -0.035em;
+  --letter-spacing-heading: -0.02em;
+  --letter-spacing-label: 0.08em;
+
+  /* Spacing */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 1rem;
   --space-4: 1.5rem;
   --space-5: 2rem;
   --space-6: 3rem;
+  --space-7: 4rem;
+  --space-8: 6rem;
+  /* Vertical rhythm between sections: 64px on mobile, 128px on desktop. */
+  --space-section: clamp(var(--space-7), 2.5rem + 6vw, 8rem);
 
-  /* Form */
+  /* Shape */
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.08);
-  /* A gap in the background colour keeps the ring visible on accent-coloured buttons. */
-  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 5px var(--color-focus);
+  --radius-lg: 1rem;
+  --radius-full: 999rem;
+  --border-width: 1px;
+  --border-width-thick: 2px;
+  --shadow-sm: 0 1px 2px var(--shadow-color);
+  --shadow-md:
+    inset 0 1px 0 var(--shadow-highlight), 0 1px 2px var(--shadow-color),
+    0 12px 32px -16px var(--shadow-color);
+  --blur-header: 12px;
 
+  /* Focus: a gap in the background colour keeps the ring visible on accent-coloured buttons. */
+  --focus-gap: 2px;
+  --focus-width: 5px;
+  --focus-outline-width: 3px;
+  --focus-ring:
+    0 0 0 var(--focus-gap) var(--color-bg),
+    0 0 0 var(--focus-width) var(--color-focus);
+
+  /* Motion */
+  --duration-fast: 150ms;
+  /* Spotlight trailing the pointer in the hero field. */
+  --duration-trail: 600ms;
+  /* Slower glide back into the drift, so the hand-over from the pointer is calm. */
+  --duration-drift-ease: 1.5s;
+  /* Pointer rest before the spotlight drifts on its own, and one loop of the drift. */
+  --hero-drift-delay: 5s;
+  --hero-drift-period: 40s;
+  /* One breath of the lit dots (half a cycle), and how far they dim. */
+  --duration-breathe: 3.5s;
+  --hero-breathe-min: 0.6;
+  /* Sections fading in on scroll, and how far they travel. */
+  --duration-reveal: 700ms;
+  --reveal-offset: var(--space-5);
+  /* Hero rows sliding in on load: one row, the delay between rows, and the travel. */
+  --duration-intro: 500ms;
+  --intro-stagger: 100ms;
+  --intro-offset: var(--space-4);
+  /* Project card lift on hover and focus. */
+  --duration-lift: 200ms;
+  --lift-offset: calc(-1 * var(--space-1));
+  /* Active-section underline in the menu growing in and out. */
+  --duration-indicator: 250ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Layers */
+  --z-header: 10;
+  --z-skip-link: 20;
+  /* Decoration behind content inside an isolated stacking context. */
+  --z-behind: -1;
+
+  /* Sizes */
   --content-width: 72rem;
   --measure: 65ch;
   --header-height: 3.5rem;
+  /* Minimum touch target (44 px). */
+  --tap-target: 2.75rem;
+  --icon-size: 1.25rem;
+  /* Gap between the active-section underline and the bottom of the menu link. */
+  --nav-indicator-inset: 0.5rem;
+  --photo-size: 10rem;
+  --timeline-dot: 0.625rem;
+  --skill-group-min: 12rem;
+  --project-card-min: 18rem;
+  /*
+   * Project card glow under the pointer: radius and accent share of the faint
+   * wash under the text (low, so text keeps AA contrast on the tinted surface),
+   * and radius of the lit stretch of the card edge.
+   */
+  --card-glow-size: 20rem;
+  --card-glow-strength: 12%;
+  --card-edge-size: 8rem;
+  /* Radius of the lit spotlight in the hero field. */
+  --hero-spot-size: 16rem;
+  /*
+   * Resting spotlight position (touch, reduced motion, before the pointer moves)
+   * and the centre/reach of the fade that softens the field's edges.
+   * The @property initial values in global.css mirror the wide-screen spot.
+   */
+  --hero-spot-x: 75%;
+  --hero-spot-y: 35%;
+  --hero-fade-x: 75%;
+  --hero-fade-y: 35%;
+  --hero-fade-reach: 70%;
+  /* How far the drifting spotlight wanders from the resting spot, each way. */
+  --hero-drift-reach-x: 18%;
+  --hero-drift-reach-y: 22%;
 }
 
-@media (prefers-color-scheme: dark) {
+/* Narrow screens: rest the spotlight in the top corner, away from the hero text. */
+@media (max-width: 48rem) {
   :root {
-    --color-bg: #0f0f12;
-    --color-surface: #1c1c21;
-    --color-text: #f4f4f5;
-    --color-text-muted: #a1a1aa;
-    --color-accent: #93b4ff;
-    --color-focus: #93b4ff;
+    --hero-spot-x: 92%;
+    --hero-spot-y: 6%;
+    --hero-fade-x: 85%;
+    --hero-fade-y: 10%;
+    /* Stay in the top corner, clear of the text below. */
+    --hero-drift-reach-x: 8%;
+    --hero-drift-reach-y: 5%;
   }
+}
+
+/* System prefers light and the visitor has not chosen a theme. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+  }
+}
+
+/* Explicit choice from the theme toggle wins over the system setting. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }

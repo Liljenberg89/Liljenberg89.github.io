@@ -13,3 +13,4 @@ test-results
 /cv/
 .claude/settings.local.json
 .claude/settings.json.bak
+.lighthouseci

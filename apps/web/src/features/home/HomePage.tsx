@@ -10,8 +10,10 @@ import { SiteHeader } from './components/SiteHeader';
 import { SkillGroups } from './components/SkillGroups';
 import { Timeline } from './components/Timeline';
 import { sections, type SectionInfo } from './sections';
+import { useActiveSection } from './useActiveSection';
 
 const MAIN_ID = 'main';
+const sectionIds = sections.map((section) => section.id);
 
 const sectionContent: Partial<Record<SectionInfo['id'], ReactNode>> = {
   about: (
@@ -37,13 +39,14 @@ const sectionContent: Partial<Record<SectionInfo['id'], ReactNode>> = {
 
 export function HomePage() {
   const cvHref = `${import.meta.env.BASE_URL}${content.profile.cvPdfPath}`;
+  const activeId = useActiveSection(sectionIds);
 
   return (
     <>
       <a className="skip-link" href={`#${MAIN_ID}`}>
         Skip to content
       </a>
-      <SiteHeader sections={sections} />
+      <SiteHeader sections={sections} activeId={activeId} />
       <main id={MAIN_ID} className="page" tabIndex={-1}>
         <Hero profile={content.profile} cvHref={cvHref} />
         {sections.map((section) => (
