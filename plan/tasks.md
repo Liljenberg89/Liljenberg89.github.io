@@ -32,7 +32,7 @@ Innehållskälla: `cv/FilipLiljenberg_CV.pdf` (lokal, ignoreras av git). `cv/Fil
   - Gör: skript i `apps/web/scripts/` som läser projekten med `repo`, anropar `GET https://api.github.com/repos/{owner}/{repo}` (med `Authorization: Bearer $GITHUB_TOKEN` om variabeln finns), validerar svaret med zod och skriver `repo-stats.json`. Vid 404, 403/429, nätverksfel eller ogiltigt svar avslutas det med felkod och ett meddelande som nämner repot. Lägg till `npm run fetch:repos`.
   - Klart när: tester med mockad fetch täcker lyckat fall, 404, 403/429, nätverksfel och ogiltigt svar. Token loggas aldrig. (AC: 7)
   - Säkerhetsgranskning: ja
-- [ ] **T8 [devops]: Pages-workflow**
+- [x] **T8 [devops]: Pages-workflow**
   - Gör: `.github/workflows/deploy.yml` som körs vid push till `main`, varje natt och manuellt. Stegen är `npm ci`, `npm run check`, `fetch:repos`, `check:content`, bygget och publicering med `actions/deploy-pages`. Minsta behörigheter (`pages: write`, `id-token: write`, `contents: read`). Sökvägen hämtas från `actions/configure-pages` och används som Vites `base` och routerns `basename` (`import.meta.env.BASE_URL`). Bygget kopierar `index.html` till `404.html`. Ett misslyckat steg publicerar ingenting.
   - Klart när: `npm run build` skapar `dist/404.html`, ett test visar att routern använder `BASE_URL` som `basename`, och workflowet har rätt triggers och behörigheter. (AC: 8, 9)
   - Säkerhetsgranskning: ja
