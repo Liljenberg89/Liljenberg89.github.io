@@ -10,7 +10,7 @@ Innehållskälla: `cv/FilipLiljenberg_CV.pdf` (lokal, ignoreras av git). `cv/Fil
 - [x] **T1 [frontend]: Innehållsscheman och datafil**
   - Gör: lägg till `zod` i `apps/web`. Skapa `src/content/schema.ts` med Profile, TimelineEntry, SkillGroup och Project enligt PRD:ns datamodell, med regler: 1–6 projekt, högst ett `featured`, projekt utan `repo` kräver `screenshot`, `alt` krävs när bild finns, `end` ≥ `start`. `linkedinUrl` är valfritt (finns inte i CV:t). Skapa `src/content/content.ts` med riktigt innehåll från CV:t (profil, erfarenhet, utbildning, kompetenser) som parsas med schemat när modulen laddas, så att ogiltig data stoppar bygget. Projekten: PuderS-kert (featured), step-tracker och schema med `repo`. Beskrivningar som inte finns i CV:t eller repona markeras med "TODO". "Download CV" pekar på `cv/FilipLiljenberg_CV.pdf` under `BASE_URL`, och filen läggs in manuellt. Telefonnummer visas inte på sidan.
   - Klart när: enhetstester visar att schemat avvisar varje regelbrott ovan och godkänner giltig data, och att `content.ts` parsas utan fel. `npm run check` är grönt. (AC: 1)
-- [ ] **T2 [frontend]: Kontroll av exempeltext före publicering**
+- [x] **T2 [frontend]: Kontroll av exempeltext före publicering**
   - Gör: skript i `apps/web/scripts/` (Node 26 kör TypeScript direkt) och `npm run check:content` i roten. Skriptet går igenom alla strängar i innehållet och avslutas med felkod om någon innehåller "lorem" eller "todo" (oavsett skiftläge), med fältets sökväg i meddelandet. Det ingår **inte** i `npm run check`.
   - Klart när: tester visar att funktionen hittar exempeltext i nästlade fält och rapporterar sökvägen, och godkänner ren data. (AC: 1)
 - [ ] **T3 [frontend]: Sidans skelett och hero**

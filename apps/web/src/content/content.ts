@@ -1,4 +1,4 @@
-import { contentSchema } from './schema';
+import { contentSchema } from './schema.ts';
 
 // All text that is not in the CV or the repos is marked "TODO".
 // `npm run check:content` must pass before the first publication.
