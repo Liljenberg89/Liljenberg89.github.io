@@ -22,7 +22,7 @@ Innehållskälla: `cv/FilipLiljenberg_CV.pdf` (lokal, ignoreras av git). `cv/Fil
 - [x] **T5 [frontend]: Projects**
   - Gör: RepoStats-schema och incheckad `src/content/repo-stats.json` för de valda repona. Projektkort med titel, beskrivning, tekniktaggar, stjärnor och språk när `repo` finns, repo- och demolänk bara när de finns, skärmbild eller genererad grafik (gradient med namn och språkfärg, neutral när `language` är `null`). Featured visas först och större. Saknar ett projekt med `repo` en post i RepoStats ska valideringen misslyckas.
   - Klart när: komponenttester täcker kort med och utan repo, demo och skärmbild, `language: null` och att featured visas först. (AC: 4)
-- [ ] **T6 [frontend]: Contact**
+- [x] **T6 [frontend]: Contact**
   - Gör: e-post som `mailto:`-länk i klartext, "Copy email" via `navigator.clipboard` med en bekräftelse i en `aria-live`-region och ett felmeddelande när urklippet inte är tillgängligt, samt länkar till GitHub och LinkedIn (om den finns).
   - Klart när: komponenttester med `userEvent` och mockat urklipp visar bekräftelse vid lyckat fall och felmeddelande vid fel. (AC: 5)
 

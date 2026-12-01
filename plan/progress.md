@@ -16,3 +16,5 @@
 - `repo-stats.json` har **platshållarvärden** (0 stjärnor, `language: null`) eftersom loopen inte använde nätverket. T7:s `fetch:repos` ska skriva samma format (en array med `repo`, `url`, `stars`, `language` och `fetchedAt`) och kan importera `repoStatsSchema` från `repo-stats.ts`. `resolveJsonModule` är påslaget i `apps/web/tsconfig.json`.
 
 - Inför T6: `@testing-library/user-event` är installerat (devDependency i apps/web). `userEvent.setup()` installerar en egen stub för `navigator.clipboard`, så mocka urklippet efter `setup()` (t.ex. `vi.spyOn(navigator.clipboard, "writeText")`).
+- **T6:** `Contact` i `features/home/components/` (mailto-länk, "Copy email", GitHub och valfri LinkedIn) är kopplad till `contact` i `sectionContent`. Statusraden (`role="status"`, `aria-live="polite"`) finns alltid i DOM:en så att skärmläsare uppfattar ändringen. Vid fel, eller när `navigator.clipboard` saknas, visas adressen i meddelandet så att den kan kopieras för hand.
+- Leverans 1 är klar. T7 och T8 har `Säkerhetsgranskning: ja` och måste göras interaktivt, inte i loopen.

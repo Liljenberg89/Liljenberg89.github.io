@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { content } from '../../content/content';
 import { projects } from '../../content/projects';
 import { About } from './components/About';
+import { Contact } from './components/Contact';
 import { Hero } from './components/Hero';
 import { ProjectList } from './components/ProjectList';
 import { Section } from './components/Section';
@@ -19,6 +20,13 @@ const sectionContent: Partial<Record<SectionInfo['id'], ReactNode>> = {
   ),
   experience: <Timeline entries={content.timeline} />,
   skills: <SkillGroups groups={content.skills} />,
+  contact: (
+    <Contact
+      email={content.profile.email}
+      githubUrl={content.profile.githubUrl}
+      linkedinUrl={content.profile.linkedinUrl}
+    />
+  ),
 };
 
 export function HomePage() {
