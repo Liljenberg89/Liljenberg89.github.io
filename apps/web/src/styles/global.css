@@ -372,6 +372,23 @@ a:hover {
   padding-block: var(--space-section) 0;
 }
 
+/*
+ * Scroll reveal. Only sections that JS marked "pending" are hidden, so the
+ * content stays visible without IntersectionObserver or with reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .section[data-reveal] {
+    transition:
+      opacity var(--duration-reveal) var(--ease-out),
+      translate var(--duration-reveal) var(--ease-out);
+  }
+
+  .section[data-reveal='pending'] {
+    opacity: 0;
+    translate: 0 var(--reveal-offset);
+  }
+}
+
 .section > h2 {
   padding-top: var(--space-5);
   border-top: var(--border-width) solid var(--color-border);
@@ -520,6 +537,22 @@ a:hover {
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
+  transition:
+    translate var(--duration-lift) var(--ease-out),
+    border-color var(--duration-lift) var(--ease-out);
+}
+
+/* Lift on hover, and when a link inside the card has keyboard focus. */
+.project-card:hover,
+.project-card:has(:focus-visible) {
+  border-color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-card:hover,
+  .project-card:has(:focus-visible) {
+    translate: 0 var(--lift-offset);
+  }
 }
 
 @media (min-width: 48rem) {

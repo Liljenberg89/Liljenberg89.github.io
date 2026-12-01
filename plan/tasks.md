@@ -49,7 +49,7 @@ Innehållskälla: `cv/FilipLiljenberg_CV.pdf` (lokal, ignoreras av git). `cv/Fil
 - [x] **T11 [ui]: Signaturelement i hero-sektionen**
   - Gör: ett interaktivt element i canvas eller SVG som reagerar på muspekaren, utan tunga bibliotek, dekorativt (`aria-hidden`) och pausat när det inte syns. Med `prefers-reduced-motion` visas en statisk variant.
   - Klart när: tester visar att den statiska varianten renderas när `matchMedia('(prefers-reduced-motion: reduce)')` matchar och att elementet är dolt för hjälpmedel. (AC: 10)
-- [ ] **T12 [ui]: Animationer vid scroll och hover**
+- [x] **T12 [ui]: Animationer vid scroll och hover**
   - Gör: sektioner animeras in med IntersectionObserver och CSS, och projektkort får hover- och fokuseffekter. Ingen animation med `prefers-reduced-motion`, och innehållet är synligt även utan JS-observer.
   - Klart när: tester visar att sektionerna markeras som synliga när de korsar viewporten och direkt vid reducerad rörelse. (AC: 11)
 - [ ] **T13 [ui]: Tillgänglighetsgenomgång**

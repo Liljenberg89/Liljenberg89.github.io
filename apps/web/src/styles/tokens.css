@@ -123,6 +123,12 @@
   --duration-fast: 150ms;
   /* Spotlight trailing the pointer in the hero field. */
   --duration-trail: 600ms;
+  /* Sections fading in on scroll, and how far they travel. */
+  --duration-reveal: 700ms;
+  --reveal-offset: var(--space-5);
+  /* Project card lift on hover and focus. */
+  --duration-lift: 200ms;
+  --lift-offset: calc(-1 * var(--space-1));
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   /* Layers */
