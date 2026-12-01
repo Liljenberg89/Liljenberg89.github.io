@@ -248,6 +248,57 @@ a:hover {
   padding-block: var(--space-section);
 }
 
+/*
+ * Signature element (HeroField.tsx). JS sets --pointer-x/-y; registering them
+ * lets the spotlight ease after the pointer with a plain transition, which the
+ * reduced-motion rule at the end of this file also switches off.
+ * Masks only read alpha, so any opaque token colour works as the mask colour.
+ */
+@property --pointer-x {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 75%;
+}
+
+@property --pointer-y {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 35%;
+}
+
+.hero-field {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-behind);
+  pointer-events: none;
+  transition:
+    --pointer-x var(--duration-trail) var(--ease-out),
+    --pointer-y var(--duration-trail) var(--ease-out);
+}
+
+.hero-field > svg {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-field-dots {
+  fill: var(--color-border);
+  mask-image: radial-gradient(
+    ellipse at 75% 35%,
+    var(--color-text),
+    transparent 70%
+  );
+}
+
+.hero-field-lit {
+  fill: var(--color-accent);
+  mask-image: radial-gradient(
+    circle var(--hero-spot-size) at var(--pointer-x) var(--pointer-y),
+    var(--color-text),
+    transparent
+  );
+}
+
 .hero-title {
   font-family: var(--font-display);
   font-size: var(--font-size-xl);

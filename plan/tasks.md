@@ -46,7 +46,7 @@ Innehållskälla: `cv/FilipLiljenberg_CV.pdf` (lokal, ignoreras av git). `cv/Fil
 - [x] **T10 [frontend]: Temaväxlare**
   - Gör: standard enligt `prefers-color-scheme`. En knapp i menyn med `aria-label` växlar tema, och valet sparas i `localStorage`. Ett litet inline-skript i `index.html` sätter `data-theme` före första renderingen. Allt fungerar när `localStorage` kastar fel.
   - Klart när: tester visar att standardvalet följer systemet, att växlingen sparas och gäller nästa gång, och att inget fel uppstår när `localStorage` är otillgängligt. (AC: 12)
-- [ ] **T11 [ui]: Signaturelement i hero-sektionen**
+- [x] **T11 [ui]: Signaturelement i hero-sektionen**
   - Gör: ett interaktivt element i canvas eller SVG som reagerar på muspekaren, utan tunga bibliotek, dekorativt (`aria-hidden`) och pausat när det inte syns. Med `prefers-reduced-motion` visas en statisk variant.
   - Klart när: tester visar att den statiska varianten renderas när `matchMedia('(prefers-reduced-motion: reduce)')` matchar och att elementet är dolt för hjälpmedel. (AC: 10)
 - [ ] **T12 [ui]: Animationer vid scroll och hover**

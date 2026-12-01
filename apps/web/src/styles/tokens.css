@@ -121,11 +121,15 @@
 
   /* Motion */
   --duration-fast: 150ms;
+  /* Spotlight trailing the pointer in the hero field. */
+  --duration-trail: 600ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   /* Layers */
   --z-header: 10;
   --z-skip-link: 20;
+  /* Decoration behind content inside an isolated stacking context. */
+  --z-behind: -1;
 
   /* Sizes */
   --content-width: 72rem;
@@ -138,6 +142,8 @@
   --timeline-dot: 0.625rem;
   --skill-group-min: 12rem;
   --project-card-min: 18rem;
+  /* Radius of the lit spotlight in the hero field. */
+  --hero-spot-size: 16rem;
 }
 
 /* System prefers light and the visitor has not chosen a theme. */
