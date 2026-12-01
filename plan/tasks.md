@@ -61,6 +61,23 @@ Innehållskälla: `cv/FilipLiljenberg_CV.pdf` (lokal, ignoreras av git). `cv/Fil
   - Klart när: workflowet stoppar publiceringen om något värde understiger 0,95, och lokal körning går igenom. (AC: 15)
   - Säkerhetsgranskning: ja
 
+## Leverans 3b: mer levande
+
+Ägaren vill ha sidan "mer levande" och valde alla fyra förslagen. Gemensamma krav för T15–T18: ingen rörelse alls vid `prefers-reduced-motion: reduce`, inga nya beroenden, animera bara `transform`, `opacity` och registrerade custom properties (ingen layout), pausa när elementet inte syns, alla värden som tokens, och `npm run lighthouse` ska fortfarande ge minst 0,95 i alla kategorier (kör `npm run build` först). Följ mönstren i `HeroField.tsx`, `usePrefersReducedMotion.ts` och `useRevealOnScroll.ts`.
+
+- [ ] **T15 [ui]: Rörelse i hero utan mus**
+  - Gör: när pekaren inte rört sig på en stund (och alltid på touch, alltså utan `(hover: hover) and (pointer: fine)`) driver strålkastaren i `HeroField` långsamt runt i en mjuk bana (t.ex. en Lissajous-kurva via requestAnimationFrame eller en CSS-animation av `--pointer-x/-y`) inom hero, men undviker textblocket på smala skärmar. Prickarna "andas" svagt (långsam pulsering av opacitet eller storlek på det upplysta lagret, flera sekunder per cykel). Pekarrörelse tar över direkt, och driften återupptas efter en paus utan att hoppa. Registrera `pointermove` bara vid fin pekare, och cacha `getBoundingClientRect` (uppdatera vid scroll och resize) i stället för att mäta varje frame.
+  - Klart när: tester visar att driften startar utan pekare, att pekarrörelse tar över, att inget animeras vid reducerad rörelse och att inget körs när elementet är utanför bild (mockad IntersectionObserver).
+- [ ] **T16 [ui]: Intro-animation i hero**
+  - Gör: namn, titel, tagline och knappar glider in i en kort kaskad (ca 0,6–0,9 s totalt, fördröjning per rad via en custom property) när sidan laddas. Använd **bara `transform`**, ingen `opacity: 0`, så att h1 målas direkt och LCP inte fördröjs. Bara CSS, ingen JS. Ingenting vid reducerad rörelse.
+  - Klart när: ett test visar att hero-raderna har intro-klassen eller attributet i rätt ordning, och Lighthouse visar att LCP inte har ökat mer än marginellt jämfört med före (ca 2,3 s lokalt).
+- [ ] **T17 [ui]: Projektkort som följer musen**
+  - Gör: ett mjukt sken i accentfärg följer pekaren över varje projektkort, och kanten lyser upp närmast pekaren (radial-gradient med `--glow-x/-y` satta från `pointermove` på kortet, högst en gång per frame). Bara vid fin pekare och utan reducerad rörelse. Texten ska behålla AA-kontrast (skenet ligger under innehållet och är svagt).
+  - Klart när: tester visar att `--glow-x/-y` uppdateras vid pointermove över ett kort, att inget sätts vid reducerad rörelse eller grov pekare, och att lyssnare tas bort vid unmount.
+- [ ] **T18 [frontend]: Aktiv sektion i menyn**
+  - Gör: menyn markerar den sektion som syns (IntersectionObserver på sektionerna) med `aria-current="true"` på länken och en indikator som glider mellan länkarna (transform, eller en understrykning som tonar). Fungerar också efter ett ankarhopp. Utan rörelse vid reducerad rörelse, men markeringen syns fortfarande.
+  - Klart när: tester med mockad IntersectionObserver visar att rätt länk får `aria-current` när en sektion korsar viewporten, att bara en länk är aktiv åt gången och att ingen är aktiv högst upp på sidan (i hero).
+
 ## Manuellt (utanför loopen)
 
 - Granska texterna i `content.ts` och ersätt alla "TODO" innan första publiceringen (`npm run check:content` måste gå igenom).
