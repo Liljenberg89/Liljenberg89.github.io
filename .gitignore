@@ -10,6 +10,6 @@ playwright-report
 test-results
 .DS_Store
 # Lokala källdokument (CV, personligt brev). CV:t som publiceras kopieras till apps/web/public/.
-cv/
+/cv/
 .claude/settings.local.json
 .claude/settings.json.bak

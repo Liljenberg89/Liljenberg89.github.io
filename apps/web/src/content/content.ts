@@ -2,12 +2,13 @@ import { contentSchema } from './schema.ts';
 
 // All text that is not in the CV or the repos is marked "TODO".
 // `npm run check:content` must pass before the first publication.
-// Education months are approximations: the CV only lists years.
+// Education months are not in the CV (years only) and were confirmed by the owner.
 export const content = contentSchema.parse({
   profile: {
     name: 'Filip Liljenberg',
     title: 'Frontend Developer with Full-Stack Skills',
-    tagline: 'TODO: one sentence about the role you are looking for.',
+    tagline:
+      'Looking for my first role as a frontend or full-stack developer. Based in Gothenburg and open to relocating.',
     about:
       "Frontend developer with full-stack skills in React, TypeScript, and Node.js. During my internship at Plejd, I built an internal full-stack system from scratch, used by employees to navigate infrastructure and generate pentest reports. I thrive in teams, am used to a fast pace and high-pressure situations from playing football at a high level, and I'm driven by building things that are actually used.",
     email: 'filipliljenberg9@gmail.com',
@@ -82,22 +83,32 @@ export const content = contentSchema.parse({
   ],
   projects: [
     {
-      title: 'PuderS-kert',
-      description: 'TODO: describe the project in 1–2 sentences.',
-      tech: ['TODO'],
+      title: 'PuderSäkert',
+      description:
+        'Finds the best week for powder skiing. It averages years of historical snowfall per week for resorts across Scandinavia and the Alps via the Open-Meteo API, and ranks when each resort usually gets the most snow.',
+      tech: [
+        'TypeScript',
+        'React',
+        'Node.js',
+        'Express',
+        'Recharts',
+        'Open-Meteo API',
+      ],
       repo: 'Liljenberg89/PuderS-kert',
       featured: true,
     },
     {
-      title: 'step-tracker',
-      description: 'TODO: describe the project in 1–2 sentences.',
-      tech: ['TODO'],
+      title: 'Step Tracker',
+      description:
+        'A mobile app that helps you reach a daily step goal. It reads the phone\x27s pedometer in real time, with user accounts and a backend that stores goals and progress.',
+      tech: ['React Native', 'Expo', 'Node.js', 'Express', 'MongoDB'],
       repo: 'Liljenberg89/step-tracker',
     },
     {
-      title: 'schema',
-      description: 'TODO: describe the project in 1–2 sentences.',
-      tech: ['TODO'],
+      title: 'Schema',
+      description:
+        'A to-do list with a weekly schedule view, where every task shows up on the right day. Covered by unit tests, Cypress end-to-end tests and a CI pipeline in GitHub Actions.',
+      tech: ['React', 'Vitest', 'Testing Library', 'Cypress', 'GitHub Actions'],
       repo: 'Liljenberg89/schema',
     },
   ],
