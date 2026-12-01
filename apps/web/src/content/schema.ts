@@ -2,6 +2,14 @@ import { z } from 'zod';
 
 const MAX_PROJECTS = 6;
 
+// owner/name, where neither part is only dots ("../x" would escape /repos/ in a URL).
+export const repoNameSchema = z
+  .string()
+  .regex(
+    /^(?!\.+\/)[\w.-]+\/(?!\.+$)[\w.-]+$/,
+    'Must have the form owner/name',
+  );
+
 const yearMonth = z
   .string()
   .regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Must have the form YYYY-MM');
@@ -47,10 +55,7 @@ export const projectSchema = z
     title: z.string().min(1),
     description: z.string().min(1),
     tech: z.array(z.string().min(1)).min(1),
-    repo: z
-      .string()
-      .regex(/^[\w.-]+\/[\w.-]+$/, 'Must have the form owner/name')
-      .optional(),
+    repo: repoNameSchema.optional(),
     demoUrl: z.url().optional(),
     screenshot: image.optional(),
     featured: z.boolean().optional(),

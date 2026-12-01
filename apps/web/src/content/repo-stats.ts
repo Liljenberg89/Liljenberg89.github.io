@@ -1,11 +1,17 @@
 import { z } from 'zod';
-import type { Project } from './schema.ts';
+import { repoNameSchema, type Project } from './schema.ts';
 
 // Imported by Node scripts (T7): keep `.ts` imports and no `import.meta.env`.
 
+/** Only https://github.com/... links, so the value is always safe as an href. */
+export const githubUrlSchema = z.url({
+  protocol: /^https$/,
+  hostname: /^github\.com$/,
+});
+
 export const repoStatSchema = z.object({
-  repo: z.string().regex(/^[\w.-]+\/[\w.-]+$/, 'Must have the form owner/name'),
-  url: z.url(),
+  repo: repoNameSchema,
+  url: githubUrlSchema,
   stars: z.number().int().nonnegative(),
   language: z.string().min(1).nullable(),
   fetchedAt: z.iso.datetime(),

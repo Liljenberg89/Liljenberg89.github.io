@@ -40,6 +40,15 @@ describe('repoStatsSchema', () => {
     ).toBe(false);
   });
 
+  it.each([
+    'javascript:alert(1)',
+    'http://github.com/ada/project',
+    'https://evil.example/ada/project',
+    'https://github.com.evil.example/ada/project',
+  ])('avvisar url som inte är https://github.com: %s', (url) => {
+    expect(repoStatsSchema.safeParse([stat({ url })]).success).toBe(false);
+  });
+
   it('avvisar negativt eller icke-heltal antal stjärnor', () => {
     expect(repoStatsSchema.safeParse([stat({ stars: -1 })]).success).toBe(
       false,

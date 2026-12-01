@@ -28,7 +28,7 @@ Innehållskälla: `cv/FilipLiljenberg_CV.pdf` (lokal, ignoreras av git). `cv/Fil
 
 ## Leverans 2: bygge och drift
 
-- [ ] **T7 [devops]: Skript som hämtar RepoStats**
+- [x] **T7 [devops]: Skript som hämtar RepoStats**
   - Gör: skript i `apps/web/scripts/` som läser projekten med `repo`, anropar `GET https://api.github.com/repos/{owner}/{repo}` (med `Authorization: Bearer $GITHUB_TOKEN` om variabeln finns), validerar svaret med zod och skriver `repo-stats.json`. Vid 404, 403/429, nätverksfel eller ogiltigt svar avslutas det med felkod och ett meddelande som nämner repot. Lägg till `npm run fetch:repos`.
   - Klart när: tester med mockad fetch täcker lyckat fall, 404, 403/429, nätverksfel och ogiltigt svar. Token loggas aldrig. (AC: 7)
   - Säkerhetsgranskning: ja

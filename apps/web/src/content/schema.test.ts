@@ -134,6 +134,21 @@ describe('contentSchema', () => {
     expect(contentSchema.safeParse(data).success).toBe(false);
   });
 
+  it.each(['../evil', 'owner/..', './name', 'owner/.'])(
+    'avvisar repot %s där en del bara består av punkter',
+    (repo) => {
+      const data = validContent();
+      data.projects = [project({ repo })];
+      expect(contentSchema.safeParse(data).success).toBe(false);
+    },
+  );
+
+  it('godkänner reponamn med punkter, bindestreck och understreck', () => {
+    const data = validContent();
+    data.projects = [project({ repo: 'Liljenberg89/Liljenberg89.github.io' })];
+    expect(contentSchema.safeParse(data).success).toBe(true);
+  });
+
   it('avvisar en skärmbild utan alt-text', () => {
     const data = validContent();
     data.projects = [project({ screenshot: { src: 'shot.png', alt: '' } })];
