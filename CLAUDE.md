@@ -36,6 +36,10 @@ Obligatoriska granskare innan en PR öppnas. Rätta fynden, eller skriv i PR:en 
 - `ui-designer` för allt som syns på sidan.
 - `security` för nya eller uppdaterade beroenden, formulär och tredjepartsskript.
 
+Vid behov (inte obligatorisk):
+
+- `rekryterare` granskar CV-PDF:en (`cv/`), sidans innehåll, ATS-anpassning och att de stämmer överens. Kör efter CV-uppdateringar eller innan en ansökan. Klistra gärna in en jobbannons för nyckelordsmatchning.
+
 ## Lokalt
 
 ```bash
