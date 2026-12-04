@@ -754,6 +754,11 @@ a:hover {
   object-fit: cover;
 }
 
+/* Screenshots keep their top-left corner, where a page's heading usually is. */
+img.project-media {
+  object-position: left top;
+}
+
 .project-art {
   display: grid;
   place-items: center;

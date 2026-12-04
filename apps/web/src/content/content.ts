@@ -100,6 +100,10 @@ export const content = contentSchema.parse({
         'Open-Meteo API',
       ],
       repo: 'Liljenberg89/PuderS-kert',
+      screenshot: {
+        src: 'projects/pudersakert.jpg',
+        alt: 'PuderSäkert start page: "Which week most often gives powder?" with a skier in deep snow, above the week and country filters.',
+      },
       featured: true,
     },
     {
