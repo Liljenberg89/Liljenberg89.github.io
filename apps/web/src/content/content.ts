@@ -78,7 +78,12 @@ export const content = contentSchema.parse({
       skills: ['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS'],
     },
     { name: 'Backend', skills: ['Node.js', 'Express', 'MongoDB'] },
-    { name: 'Tools', skills: ['Git', 'Figma', 'WordPress'] },
+    { name: 'Mobile', skills: ['React Native', 'Expo'] },
+    {
+      name: 'Testing & CI',
+      skills: ['Vitest', 'Testing Library', 'Cypress', 'GitHub Actions'],
+    },
+    { name: 'Tools', skills: ['Git', 'GitHub', 'Figma', 'WordPress'] },
     { name: 'Languages', skills: ['Swedish (native)', 'English (fluent)'] },
   ],
   projects: [
