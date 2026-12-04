@@ -112,6 +112,10 @@ export const content = contentSchema.parse({
         'A mobile app that helps you reach a daily step goal. It reads the phone\x27s pedometer in real time, with user accounts and a backend that stores goals and progress.',
       tech: ['React Native', 'Expo', 'Node.js', 'Express', 'MongoDB'],
       repo: 'Liljenberg89/step-tracker',
+      screenshot: {
+        src: 'projects/step-tracker.png',
+        alt: 'Three Step Tracker screens on a phone: log in, profile with height and weight, and today\x27s steps (1,457 of a 6,000 goal) with distance.',
+      },
     },
     {
       title: 'Schema',
