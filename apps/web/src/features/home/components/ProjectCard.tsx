@@ -61,13 +61,17 @@ export function ProjectCard({ project, assetBase }: ProjectCardProps) {
             <li key={tech}>{tech}</li>
           ))}
         </ul>
-        {stats && (
+        {stats && (stats.stars > 0 || stats.language) && (
           <p className="project-stats">
-            <span>
-              {stats.stars} {stats.stars === 1 ? 'star' : 'stars'}
-            </span>
+            {stats.stars > 0 && (
+              <span>
+                {stats.stars} {stats.stars === 1 ? 'star' : 'stars'}
+              </span>
+            )}
             {stats.language && (
-              <span className="project-language">{stats.language}</span>
+              <span className="project-language">
+                Main language: {stats.language}
+              </span>
             )}
           </p>
         )}

@@ -78,23 +78,32 @@ export const content = contentSchema.parse({
       skills: ['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS'],
     },
     { name: 'Backend', skills: ['Node.js', 'Express', 'MongoDB'] },
-    { name: 'Tools', skills: ['Git', 'Figma', 'WordPress'] },
+    { name: 'Mobile', skills: ['React Native', 'Expo'] },
+    {
+      name: 'Testing & CI',
+      skills: ['Vitest', 'Testing Library', 'Cypress', 'GitHub Actions'],
+    },
+    { name: 'Tools', skills: ['Git', 'GitHub', 'Figma', 'WordPress'] },
     { name: 'Languages', skills: ['Swedish (native)', 'English (fluent)'] },
   ],
   projects: [
     {
       title: 'PuderSäkert',
       description:
-        'Finds the best week for powder skiing. It averages years of historical snowfall per week for resorts across Scandinavia and the Alps via the Open-Meteo API, and ranks when each resort usually gets the most snow.',
+        'Which week most often gives powder? For 40 ski resorts in the Nordics and the Alps, it shows how often each week of the season has had a powder day over the last 5, 10 or 20 winters. A data script turns hourly historical weather from the Open-Meteo API into weekly aggregates, and the site is prerendered from them with no backend.',
       tech: [
         'TypeScript',
         'React',
-        'Node.js',
-        'Express',
-        'Recharts',
+        'React Router',
+        'Vite',
+        'zod',
         'Open-Meteo API',
       ],
       repo: 'Liljenberg89/PuderS-kert',
+      screenshot: {
+        src: 'projects/pudersakert.webp',
+        alt: 'PuderSäkert start page: "Which week most often gives powder?" with a skier in deep snow, above the week and country filters.',
+      },
       featured: true,
     },
     {
@@ -103,6 +112,10 @@ export const content = contentSchema.parse({
         'A mobile app that helps you reach a daily step goal. It reads the phone\x27s pedometer in real time, with user accounts and a backend that stores goals and progress.',
       tech: ['React Native', 'Expo', 'Node.js', 'Express', 'MongoDB'],
       repo: 'Liljenberg89/step-tracker',
+      screenshot: {
+        src: 'projects/step-tracker.webp',
+        alt: 'Three Step Tracker screens on a phone: log in, profile with height and weight, and today\x27s steps (1,457 of a 6,000 goal) with distance.',
+      },
     },
     {
       title: 'Schema',
