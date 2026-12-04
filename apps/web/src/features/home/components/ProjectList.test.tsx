@@ -72,6 +72,25 @@ describe('ProjectList', () => {
     expect(card('Alpha').getByText('1 star')).toBeInTheDocument();
   });
 
+  it('döljer stjärnor när repot har 0 men visar språket', () => {
+    renderList([project({ stats: { ...alphaStats, stars: 0 } })]);
+    const alpha = card('Alpha');
+    expect(alpha.queryByText(/stars?$/)).not.toBeInTheDocument();
+    expect(
+      alpha.getByText('TypeScript', { selector: '.project-language' }),
+    ).toBeInTheDocument();
+  });
+
+  it('visar ingen tom statistikrad vid 0 stjärnor och inget språk', () => {
+    renderList([
+      project({ stats: { ...alphaStats, stars: 0, language: null } }),
+    ]);
+    const article = screen
+      .getByRole('heading', { name: 'Alpha' })
+      .closest('article');
+    expect(article?.querySelector('.project-stats')).toBeNull();
+  });
+
   it('visar varken statistik eller kodlänk när repo saknas', () => {
     renderList([withoutRepo]);
     const beta = card('Beta');
