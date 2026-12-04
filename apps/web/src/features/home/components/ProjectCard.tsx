@@ -69,7 +69,9 @@ export function ProjectCard({ project, assetBase }: ProjectCardProps) {
               </span>
             )}
             {stats.language && (
-              <span className="project-language">{stats.language}</span>
+              <span className="project-language">
+                Main language: {stats.language}
+              </span>
             )}
           </p>
         )}

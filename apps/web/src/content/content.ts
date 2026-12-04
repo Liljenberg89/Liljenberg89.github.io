@@ -101,7 +101,7 @@ export const content = contentSchema.parse({
       ],
       repo: 'Liljenberg89/PuderS-kert',
       screenshot: {
-        src: 'projects/pudersakert.jpg',
+        src: 'projects/pudersakert.webp',
         alt: 'PuderSäkert start page: "Which week most often gives powder?" with a skier in deep snow, above the week and country filters.',
       },
       featured: true,
@@ -113,7 +113,7 @@ export const content = contentSchema.parse({
       tech: ['React Native', 'Expo', 'Node.js', 'Express', 'MongoDB'],
       repo: 'Liljenberg89/step-tracker',
       screenshot: {
-        src: 'projects/step-tracker.png',
+        src: 'projects/step-tracker.webp',
         alt: 'Three Step Tracker screens on a phone: log in, profile with height and weight, and today\x27s steps (1,457 of a 6,000 goal) with distance.',
       },
     },

@@ -728,7 +728,8 @@ a:hover {
   }
 }
 
-@media (min-width: 48rem) {
+/* 64rem = 1024 px: below that the featured card stacks so its screenshot is not cropped to a sliver. */
+@media (min-width: 64rem) {
   .project-card-featured {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: none;

@@ -58,9 +58,7 @@ describe('ProjectList', () => {
     renderList([project()]);
     const alpha = card('Alpha');
     expect(alpha.getByText('12 stars')).toBeInTheDocument();
-    expect(
-      alpha.getByText('TypeScript', { selector: '.project-language' }),
-    ).toBeInTheDocument();
+    expect(alpha.getByText('Main language: TypeScript')).toBeInTheDocument();
     expect(alpha.getByRole('link', { name: /code/i })).toHaveAttribute(
       'href',
       'https://github.com/ada/alpha',
@@ -76,9 +74,7 @@ describe('ProjectList', () => {
     renderList([project({ stats: { ...alphaStats, stars: 0 } })]);
     const alpha = card('Alpha');
     expect(alpha.queryByText(/stars?$/)).not.toBeInTheDocument();
-    expect(
-      alpha.getByText('TypeScript', { selector: '.project-language' }),
-    ).toBeInTheDocument();
+    expect(alpha.getByText('Main language: TypeScript')).toBeInTheDocument();
   });
 
   it('visar ingen tom statistikrad vid 0 stjärnor och inget språk', () => {
@@ -131,7 +127,7 @@ describe('ProjectList', () => {
     renderList([project({ stats: { ...alphaStats, language: null } })]);
     const alpha = card('Alpha');
     expect(
-      alpha.queryByText('TypeScript', { selector: '.project-language' }),
+      alpha.queryByText('Main language: TypeScript'),
     ).not.toBeInTheDocument();
     const art = document.querySelector<HTMLElement>('.project-art');
     expect(art?.style.getPropertyValue('--project-color')).toBe(
