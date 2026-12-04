@@ -90,13 +90,13 @@ export const content = contentSchema.parse({
     {
       title: 'PuderSäkert',
       description:
-        'Finds the best week for powder skiing. It averages years of historical snowfall per week for resorts across Scandinavia and the Alps via the Open-Meteo API, and ranks when each resort usually gets the most snow.',
+        'Which week most often gives powder? For 40 ski resorts in the Nordics and the Alps, it shows how often each week of the season has had a powder day over the last 5, 10 or 20 winters. A data script turns hourly historical weather from the Open-Meteo API into weekly aggregates, and the site is prerendered from them with no backend.',
       tech: [
         'TypeScript',
         'React',
-        'Node.js',
-        'Express',
-        'Recharts',
+        'React Router',
+        'Vite',
+        'zod',
         'Open-Meteo API',
       ],
       repo: 'Liljenberg89/PuderS-kert',
