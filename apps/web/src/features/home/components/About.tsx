@@ -9,15 +9,15 @@ interface AboutProps {
 
 export function About({ text, photo, assetBase }: AboutProps) {
   return (
-    <div className="about">
+    <div className="grid items-start gap-5 md:flex">
       {photo && (
         <img
-          className="about-photo"
+          className="aspect-square w-photo shrink-0 rounded-lg object-cover"
           src={`${assetBase}${photo.src}`}
           alt={photo.alt}
         />
       )}
-      <p>{text}</p>
+      <p className="max-w-measure text-lg">{text}</p>
     </div>
   );
 }

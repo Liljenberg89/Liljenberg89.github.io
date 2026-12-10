@@ -84,7 +84,7 @@ describe('ProjectList', () => {
     const article = screen
       .getByRole('heading', { name: 'Alpha' })
       .closest('article');
-    expect(article?.querySelector('.project-stats')).toBeNull();
+    expect(article?.querySelector('[data-testid="project-stats"]')).toBeNull();
   });
 
   it('visar varken statistik eller kodlänk när repo saknas', () => {
@@ -119,7 +119,7 @@ describe('ProjectList', () => {
     const art = document.querySelector<HTMLElement>('.project-art');
     expect(art).toHaveAttribute('aria-hidden', 'true');
     expect(art?.style.getPropertyValue('--project-color')).toBe(
-      'var(--color-lang-typescript)',
+      'var(--ds-color-lang-typescript)',
     );
   });
 
@@ -131,7 +131,7 @@ describe('ProjectList', () => {
     ).not.toBeInTheDocument();
     const art = document.querySelector<HTMLElement>('.project-art');
     expect(art?.style.getPropertyValue('--project-color')).toBe(
-      'var(--color-lang-neutral)',
+      'var(--ds-color-lang-neutral)',
     );
   });
 
@@ -139,7 +139,7 @@ describe('ProjectList', () => {
     renderList([project({ stats: { ...alphaStats, language: 'Cobol' } })]);
     const art = document.querySelector<HTMLElement>('.project-art');
     expect(art?.style.getPropertyValue('--project-color')).toBe(
-      'var(--color-lang-neutral)',
+      'var(--ds-color-lang-neutral)',
     );
   });
 

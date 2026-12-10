@@ -13,9 +13,12 @@ export function ProjectList({ projects, assetBase }: ProjectListProps) {
   );
 
   return (
-    <ul className="project-list">
+    <ul className="grid grid-cols-projects gap-4">
       {sorted.map((project) => (
-        <li key={project.title}>
+        <li
+          key={project.title}
+          className={project.featured ? 'col-span-full' : undefined}
+        >
           <ProjectCard project={project} assetBase={assetBase} />
         </li>
       ))}

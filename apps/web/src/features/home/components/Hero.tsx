@@ -1,4 +1,5 @@
 import type { Profile } from '../../../content/schema';
+import { buttonClass } from '../../../components/ui/button';
 import { HeroField } from './HeroField';
 
 interface HeroProps {
@@ -8,23 +9,30 @@ interface HeroProps {
 
 export function Hero({ profile, cvHref }: HeroProps) {
   return (
-    <section className="hero" aria-labelledby="hero-heading">
+    <section
+      className="relative isolate grid content-center gap-4 pt-section"
+      aria-labelledby="hero-heading"
+    >
       <HeroField />
+      {/* No bottom padding: the next section's pt-section sets the gap, as between all sections. */}
       {/* data-intro: step in the CSS-only load cascade (global.css). */}
       <h1 id="hero-heading" data-intro="0">
         {profile.name}
       </h1>
-      <p className="hero-title" data-intro="1">
+      <p
+        className="font-display text-xl leading-heading font-medium tracking-heading"
+        data-intro="1"
+      >
         {profile.title}
       </p>
-      <p className="hero-tagline" data-intro="2">
+      <p className="max-w-measure text-lg text-text-muted" data-intro="2">
         {profile.tagline}
       </p>
-      <div className="hero-actions" data-intro="3">
-        <a className="button button-primary" href="#projects">
+      <div className="mt-3 flex flex-wrap gap-3" data-intro="3">
+        <a className={buttonClass('primary')} href="#projects">
           View projects
         </a>
-        <a className="button" href={cvHref} download>
+        <a className={buttonClass()} href={cvHref} download>
           Download CV (PDF)
         </a>
       </div>

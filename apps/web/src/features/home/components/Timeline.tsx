@@ -40,17 +40,19 @@ export function Timeline({ entries }: TimelineProps) {
   const sorted = [...entries].sort(compareNewestFirst);
 
   return (
-    <ol className="timeline">
+    <ol className="ml-1 grid gap-6 border-l-2 border-border-strong pl-5">
       {sorted.map((entry) => (
         <li
           key={`${entry.kind}-${entry.title}-${entry.start}`}
-          className="timeline-item"
+          className="timeline-item relative grid gap-1"
+          // Ongoing entry: the filled accent dot (global.css).
+          data-current={entry.end ? undefined : ''}
         >
           <h3>{entry.title}</h3>
-          <p className="timeline-meta">
+          <p className="max-w-measure text-sm text-text-muted">
             {entry.organization} · {KIND_LABELS[entry.kind]}
           </p>
-          <p className="timeline-dates">
+          <p className="max-w-measure text-sm text-text-muted tabular-nums">
             <time dateTime={entry.start}>{formatYearMonth(entry.start)}</time> –{' '}
             {entry.end ? (
               <time dateTime={entry.end}>{formatYearMonth(entry.end)}</time>
@@ -58,7 +60,9 @@ export function Timeline({ entries }: TimelineProps) {
               'Present'
             )}
           </p>
-          {entry.description && <p>{entry.description}</p>}
+          {entry.description && (
+            <p className="mt-2 max-w-measure">{entry.description}</p>
+          )}
         </li>
       ))}
     </ol>

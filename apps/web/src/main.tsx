@@ -4,8 +4,7 @@ import { RouterProvider } from 'react-router';
 import { createAppRouter } from './router';
 import '@fontsource-variable/inter/wght.css';
 import '@fontsource-variable/space-grotesk/wght.css';
-import './styles/tokens.css';
-import './styles/global.css';
+import './styles/index.css';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

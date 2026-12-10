@@ -1,8 +1,9 @@
 import { Link } from 'react-router';
+import { pageClass } from '../components/ui/page';
 
 export function NotFoundPage() {
   return (
-    <main className="page">
+    <main className={pageClass}>
       <title>Page not found | Filip Liljenberg</title>
       <h1>Page not found</h1>
       <p>

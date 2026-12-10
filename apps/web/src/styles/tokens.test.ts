@@ -3,12 +3,16 @@ import css from './tokens.css?raw';
 
 type Theme = 'light' | 'dark';
 
+// The token check reads these as class names; the markers say they are regular expressions.
+const DECLARATION = /(--[\w-]+)\s*:\s*([^;]+);/g; // tokens-ok: regex
+const VAR_REFERENCE = /^var\((--[\w-]+)\)$/; // tokens-ok: regex
+
 /** Reads `--name: value;` declarations from the first `:root` block. */
 function readRootTokens(source: string): Map<string, string> {
   const rootBlock = /:root\s*\{([^}]*)\}/.exec(source)?.[1];
   if (!rootBlock) throw new Error('No :root block in tokens.css');
   const tokens = new Map<string, string>();
-  for (const match of rootBlock.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
+  for (const match of rootBlock.matchAll(DECLARATION)) {
     const [, name, value] = match;
     if (name && value) tokens.set(name, value.trim());
   }
@@ -24,7 +28,7 @@ function resolveColor(
   const value = tokens.get(name);
   if (!value) throw new Error(`Token ${name} is missing`);
 
-  const reference = /^var\((--[\w-]+)\)$/.exec(value);
+  const reference = VAR_REFERENCE.exec(value);
   if (reference?.[1]) return resolveColor(tokens, reference[1], theme);
 
   const lightDark =
@@ -58,26 +62,26 @@ const NON_TEXT = 3;
 
 const PAIRS: readonly [foreground: string, background: string, min: number][] =
   [
-    ['--color-text', '--color-bg', TEXT],
-    ['--color-text', '--color-surface', TEXT],
-    ['--color-text-muted', '--color-bg', TEXT],
-    ['--color-text-muted', '--color-surface', TEXT],
-    ['--color-accent', '--color-bg', TEXT],
-    ['--color-accent', '--color-surface', TEXT],
-    ['--color-accent-hover', '--color-bg', TEXT],
-    ['--color-on-accent', '--color-accent', TEXT],
-    ['--color-on-accent', '--color-accent-hover', TEXT],
-    ['--color-focus', '--color-bg', NON_TEXT],
-    ['--color-focus', '--color-surface', NON_TEXT],
-    ['--color-border-strong', '--color-bg', NON_TEXT],
-    ['--color-border-strong', '--color-surface', NON_TEXT],
+    ['--ds-color-text', '--ds-color-bg', TEXT],
+    ['--ds-color-text', '--ds-color-surface', TEXT],
+    ['--ds-color-text-muted', '--ds-color-bg', TEXT],
+    ['--ds-color-text-muted', '--ds-color-surface', TEXT],
+    ['--ds-color-accent', '--ds-color-bg', TEXT],
+    ['--ds-color-accent', '--ds-color-surface', TEXT],
+    ['--ds-color-accent-hover', '--ds-color-bg', TEXT],
+    ['--ds-color-on-accent', '--ds-color-accent', TEXT],
+    ['--ds-color-on-accent', '--ds-color-accent-hover', TEXT],
+    ['--ds-color-focus', '--ds-color-bg', NON_TEXT],
+    ['--ds-color-focus', '--ds-color-surface', NON_TEXT],
+    ['--ds-color-border-strong', '--ds-color-bg', NON_TEXT],
+    ['--ds-color-border-strong', '--ds-color-surface', NON_TEXT],
   ];
 
 const tokens = readRootTokens(css);
 
 describe('colour tokens', () => {
   it('reads known hex values from tokens.css', () => {
-    expect(resolveColor(tokens, '--color-bg', 'dark')).toBe('#09090b');
+    expect(resolveColor(tokens, '--ds-color-bg', 'dark')).toBe('#0b0a09');
     expect(contrastRatio('#000000', '#ffffff')).toBeCloseTo(21);
   });
 

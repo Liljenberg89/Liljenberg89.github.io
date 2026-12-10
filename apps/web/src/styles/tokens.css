@@ -11,19 +11,20 @@
  * Contrast (WCAG 2.x relative luminance, checked in tokens.test.ts):
  *
  *   Pair                          Dark     Light    Required
- *   text / bg                     17.03    19.16    4.5
- *   text / surface                15.87    17.58    4.5
- *   text-muted / bg                7.76     7.18    4.5
- *   text-muted / surface           7.24     6.59    4.5
- *   accent / bg                    7.84     6.34    4.5
- *   accent / surface               7.31     5.81    4.5
- *   on-accent / accent             7.84     6.50    4.5
- *   on-accent / accent-hover      10.62     8.42    4.5
- *   focus / bg                     7.84     6.34    3
- *   focus / surface                7.31     5.81    3
- *   border-strong / bg             3.78     3.56    3   (timeline line, secondary button edge)
- *   border-strong / surface        3.52     3.27    3
- *   border / bg                    1.61     1.41    -   (decorative card edge, paired with shadow)
+ *   text / bg                     16.64    18.77    4.5
+ *   text / surface                15.45    17.24    4.5
+ *   text-muted / bg                7.99     7.14    4.5
+ *   text-muted / surface           7.42     6.55    4.5
+ *   accent / bg                    7.78     5.50    4.5
+ *   accent / surface               7.23     5.05    4.5
+ *   accent-hover / bg             10.15     7.35    4.5
+ *   on-accent / accent             7.78     5.69    4.5
+ *   on-accent / accent-hover      10.15     7.61    4.5
+ *   focus / bg                     7.78     5.50    3
+ *   focus / surface                7.23     5.05    3
+ *   border-strong / bg             3.81     3.62    3   (timeline line and dots, secondary button edge, card hover)
+ *   border-strong / surface        3.54     3.32    3
+ *   border / bg                    1.60     1.40    -   (decorative card edge, paired with shadow)
  *
  * The translucent header (85 % bg) keeps text-muted above 5:1 even over the
  * brightest content that can scroll beneath it.
@@ -32,173 +33,170 @@
   color-scheme: dark;
 
   /* Colours: light-dark(light, dark) */
-  --color-bg: light-dark(#fcfcfd, #09090b);
-  --color-surface: light-dark(#f2f2f5, #131316);
-  --color-text: light-dark(#0b0b0f, #ededf0);
-  --color-text-muted: light-dark(#55555f, #a1a1aa);
-  --color-accent: light-dark(#5b3fe0, #a594ff);
-  --color-accent-hover: light-dark(#4a2fc4, #c0b4ff);
+  /* Neutrals lean faintly warm: paper in light, graphite in dark. */
+  --ds-color-bg: light-dark(#fcfbf8, #0b0a09);
+  --ds-color-surface: light-dark(#f4f1ec, #161412);
+  --ds-color-text: light-dark(#0e0d0b, #eeebe6);
+  --ds-color-text-muted: light-dark(#5a554e, #a9a49c);
+  /* Muted signal orange: the "here and now" mark, used sparingly. */
+  --ds-color-accent: light-dark(#b0441b, #e98a5d);
+  --ds-color-accent-hover: light-dark(#923614, #f2a982);
   /* Text on accent-coloured surfaces (primary button, selection). */
-  --color-on-accent: light-dark(#ffffff, #09090b);
-  --color-focus: var(--color-accent);
+  --ds-color-on-accent: light-dark(#ffffff, #0b0a09);
+  --ds-color-focus: var(--ds-color-accent);
   /* Decorative edges: cards, header, pills, section rules. */
-  --color-border: light-dark(#d6d6de, #34343b);
+  --ds-color-border: light-dark(#dbd6ce, #38342f);
   /* Edges that carry meaning (timeline, button outline): at least 3:1. */
-  --color-border-strong: light-dark(#85858f, #6b6b75);
-  --color-header-bg: color-mix(in srgb, var(--color-bg) 85%, transparent);
-  --shadow-color: light-dark(#0b0b0f14, #000000b3);
+  --ds-color-border-strong: light-dark(#8a837a, #726c64);
+  --ds-color-header-bg: color-mix(in srgb, var(--ds-color-bg) 85%, transparent);
+  --ds-shadow-color: light-dark(#1e160e14, #000000b3);
   /* A faint top highlight makes raised surfaces readable on a near-black page. */
-  --shadow-highlight: light-dark(#ffffff00, #ffffff0f);
+  --ds-shadow-highlight: light-dark(#ffffff00, #ffffff0f);
 
   /* Language colours for generated project art (GitHub linguist), decorative */
-  --color-lang-typescript: #3178c6;
-  --color-lang-javascript: #f1e05a;
-  --color-lang-html: #e34c26;
-  --color-lang-css: #663399;
-  --color-lang-neutral: #71717a;
+  --ds-color-lang-typescript: #3178c6;
+  --ds-color-lang-javascript: #f1e05a;
+  --ds-color-lang-html: #e34c26;
+  --ds-color-lang-css: #663399;
+  --ds-color-lang-neutral: #71717a;
 
   /* Typography */
-  --font-sans:
+  --ds-font-sans:
     'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display:
+  --ds-font-display:
     'Space Grotesk Variable', 'Inter Variable', system-ui, -apple-system,
     'Segoe UI', Roboto, sans-serif;
 
-  --font-size-xs: 0.75rem;
-  --font-size-sm: 0.875rem;
-  --font-size-md: 1rem;
-  --font-size-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
-  --font-size-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --ds-font-size-xs: 0.75rem;
+  --ds-font-size-sm: 0.875rem;
+  --ds-font-size-md: 1rem;
+  --ds-font-size-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --ds-font-size-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
   /* h2: 28px at 360, 40px from ~1100 px */
-  --font-size-2xl: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+  --ds-font-size-2xl: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
   /* Hero h1: 45px at 360, 67px at 768, 96px from 1200 px */
-  --font-size-display: clamp(2.75rem, 1.5rem + 6vw, 6rem);
+  --ds-font-size-display: clamp(2.75rem, 1.5rem + 6vw, 6rem);
 
-  --font-weight-regular: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
-  --font-weight-bold: 700;
+  --ds-font-weight-regular: 400;
+  --ds-font-weight-medium: 500;
+  --ds-font-weight-semibold: 600;
 
-  --line-height: 1.6;
-  --line-height-heading: 1.2;
-  --line-height-display: 1.02;
-  --letter-spacing-display: -0.035em;
-  --letter-spacing-heading: -0.02em;
-  --letter-spacing-label: 0.08em;
+  --ds-line-height: 1.6;
+  --ds-line-height-heading: 1.2;
+  --ds-line-height-display: 1.02;
+  --ds-letter-spacing-display: -0.035em;
+  --ds-letter-spacing-heading: -0.02em;
+  --ds-letter-spacing-normal: 0;
 
   /* Spacing */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 1rem;
-  --space-4: 1.5rem;
-  --space-5: 2rem;
-  --space-6: 3rem;
-  --space-7: 4rem;
-  --space-8: 6rem;
+  --ds-space-0: 0;
+  --ds-space-1: 0.25rem;
+  --ds-space-2: 0.5rem;
+  --ds-space-3: 1rem;
+  --ds-space-4: 1.5rem;
+  --ds-space-5: 2rem;
+  --ds-space-6: 3rem;
+  --ds-space-7: 4rem;
+  --ds-space-8: 6rem;
   /* Vertical rhythm between sections: 64px on mobile, 128px on desktop. */
-  --space-section: clamp(var(--space-7), 2.5rem + 6vw, 8rem);
+  --ds-space-section: clamp(var(--ds-space-7), 2.5rem + 6vw, 8rem);
 
   /* Shape */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 1rem;
-  --radius-full: 999rem;
-  --border-width: 1px;
-  --border-width-thick: 2px;
-  --shadow-sm: 0 1px 2px var(--shadow-color);
-  --shadow-md:
-    inset 0 1px 0 var(--shadow-highlight), 0 1px 2px var(--shadow-color),
-    0 12px 32px -16px var(--shadow-color);
-  --blur-header: 12px;
+  --ds-radius-sm: 0.25rem;
+  --ds-radius-md: 0.5rem;
+  --ds-radius-lg: 1rem;
+  --ds-radius-full: 999rem;
+  --ds-border-width: 1px;
+  --ds-border-width-thick: 2px;
+  --ds-shadow-sm: 0 1px 2px var(--ds-shadow-color);
+  --ds-shadow-md:
+    inset 0 1px 0 var(--ds-shadow-highlight), 0 1px 2px var(--ds-shadow-color),
+    0 12px 32px -16px var(--ds-shadow-color);
+  --ds-blur-header: 12px;
 
   /* Focus: a gap in the background colour keeps the ring visible on accent-coloured buttons. */
-  --focus-gap: 2px;
-  --focus-width: 5px;
-  --focus-outline-width: 3px;
-  --focus-ring:
-    0 0 0 var(--focus-gap) var(--color-bg),
-    0 0 0 var(--focus-width) var(--color-focus);
+  --ds-focus-gap: 2px;
+  --ds-focus-width: 5px;
+  --ds-focus-outline-width: 3px;
+  --ds-focus-ring:
+    0 0 0 var(--ds-focus-gap) var(--ds-color-bg),
+    0 0 0 var(--ds-focus-width) var(--ds-color-focus);
 
   /* Motion */
-  --duration-fast: 150ms;
+  --ds-duration-fast: 150ms;
   /* Spotlight trailing the pointer in the hero field. */
-  --duration-trail: 600ms;
+  --ds-duration-trail: 600ms;
   /* Slower glide back into the drift, so the hand-over from the pointer is calm. */
-  --duration-drift-ease: 1.5s;
+  --ds-duration-drift-ease: 1.5s;
   /* Pointer rest before the spotlight drifts on its own, and one loop of the drift. */
-  --hero-drift-delay: 5s;
-  --hero-drift-period: 40s;
-  /* One breath of the lit dots (half a cycle), and how far they dim. */
-  --duration-breathe: 3.5s;
-  --hero-breathe-min: 0.6;
+  --ds-hero-drift-delay: 5s;
+  --ds-hero-drift-period: 40s;
   /* Sections fading in on scroll, and how far they travel. */
-  --duration-reveal: 700ms;
-  --reveal-offset: var(--space-5);
+  --ds-duration-reveal: 700ms;
+  --ds-reveal-offset: var(--ds-space-5);
   /* Hero rows sliding in on load: one row, the delay between rows, and the travel. */
-  --duration-intro: 500ms;
-  --intro-stagger: 100ms;
-  --intro-offset: var(--space-4);
+  --ds-duration-intro: 500ms;
+  --ds-intro-stagger: 100ms;
+  --ds-intro-offset: var(--ds-space-4);
   /* Project card lift on hover and focus. */
-  --duration-lift: 200ms;
-  --lift-offset: calc(-1 * var(--space-1));
-  /* Active-section underline in the menu growing in and out. */
-  --duration-indicator: 250ms;
-  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ds-duration-lift: 200ms;
+  --ds-lift-offset: calc(-1 * var(--ds-space-1));
+  /* Active-section dot under the menu link growing in and out. */
+  --ds-duration-indicator: 250ms;
+  --ds-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   /* Layers */
-  --z-header: 10;
-  --z-skip-link: 20;
+  --ds-z-header: 10;
+  --ds-z-skip-link: 20;
   /* Decoration behind content inside an isolated stacking context. */
-  --z-behind: -1;
+  --ds-z-behind: -1;
 
   /* Sizes */
-  --content-width: 72rem;
-  --measure: 65ch;
-  --header-height: 3.5rem;
+  --ds-content-width: 72rem;
+  --ds-measure: 65ch;
+  --ds-header-height: 3.5rem;
   /* Minimum touch target (44 px). */
-  --tap-target: 2.75rem;
-  --icon-size: 1.25rem;
-  /* Gap between the active-section underline and the bottom of the menu link. */
-  --nav-indicator-inset: 0.5rem;
-  --photo-size: 10rem;
-  --timeline-dot: 0.625rem;
-  --skill-group-min: 16rem;
-  --project-card-min: 18rem;
-  /*
-   * Project card glow under the pointer: radius and accent share of the faint
-   * wash under the text (low, so text keeps AA contrast on the tinted surface),
-   * and radius of the lit stretch of the card edge.
-   */
-  --card-glow-size: 20rem;
-  --card-glow-strength: 12%;
-  --card-edge-size: 8rem;
+  --ds-tap-target: 2.75rem;
+  --ds-icon-size: 1.25rem;
+  /* Gap between the active-section dot and the bottom of the menu link. */
+  --ds-nav-indicator-inset: 0.25rem;
+  --ds-nav-indicator-size: 0.3125rem;
+  --ds-photo-size: 10rem;
+  /* One line of body text, so a live status message does not shift the layout. */
+  --ds-line-box: calc(var(--ds-font-size-md) * var(--ds-line-height));
+  /* The signature dot ("here and now"): timeline entries and the featured project. */
+  --ds-dot-size: 0.625rem;
+  /* How much of the language colour tints the generated project art. */
+  --ds-project-art-tint: 16%;
+  --ds-skill-group-min: 16rem;
+  --ds-project-card-min: 18rem;
   /* Radius of the lit spotlight in the hero field. */
-  --hero-spot-size: 16rem;
+  --ds-hero-spot-size: 16rem;
   /*
    * Resting spotlight position (touch, reduced motion, before the pointer moves)
    * and the centre/reach of the fade that softens the field's edges.
    * The @property initial values in global.css mirror the wide-screen spot.
    */
-  --hero-spot-x: 75%;
-  --hero-spot-y: 35%;
-  --hero-fade-x: 75%;
-  --hero-fade-y: 35%;
-  --hero-fade-reach: 70%;
+  --ds-hero-spot-x: 75%;
+  --ds-hero-spot-y: 35%;
+  --ds-hero-fade-x: 75%;
+  --ds-hero-fade-y: 35%;
+  --ds-hero-fade-reach: 70%;
   /* How far the drifting spotlight wanders from the resting spot, each way. */
-  --hero-drift-reach-x: 18%;
-  --hero-drift-reach-y: 22%;
+  --ds-hero-drift-reach-x: 18%;
+  --ds-hero-drift-reach-y: 22%;
 }
 
 /* Narrow screens: rest the spotlight in the top corner, away from the hero text. */
 @media (max-width: 48rem) {
   :root {
-    --hero-spot-x: 92%;
-    --hero-spot-y: 6%;
-    --hero-fade-x: 85%;
-    --hero-fade-y: 10%;
+    --ds-hero-spot-x: 92%;
+    --ds-hero-spot-y: 6%;
+    --ds-hero-fade-x: 85%;
+    --ds-hero-fade-y: 10%;
     /* Stay in the top corner, clear of the text below. */
-    --hero-drift-reach-x: 8%;
-    --hero-drift-reach-y: 5%;
+    --ds-hero-drift-reach-x: 8%;
+    --ds-hero-drift-reach-y: 5%;
   }
 }
 
