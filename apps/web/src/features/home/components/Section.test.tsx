@@ -43,6 +43,15 @@ function stubIntersectionObserver() {
   return observer;
 }
 
+/** Where the section's top edge is when it mounts. jsdom puts everything at 0. */
+function placeSection(where: 'below-fold' | 'in-view') {
+  const top = where === 'in-view' ? 100 : window.innerHeight + 100;
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+    top,
+    bottom: top + 400,
+  } as DOMRect);
+}
+
 function renderSection() {
   render(
     <Section id="about" heading="About">
@@ -54,11 +63,13 @@ function renderSection() {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 describe('sektion som animeras in', () => {
   it('väntar med att visas tills den korsar viewporten', () => {
     prefersReducedMotion(false);
+    placeSection('below-fold');
     const observer = stubIntersectionObserver();
     const section = renderSection();
     expect(section).toHaveAttribute('data-reveal', 'pending');
@@ -69,6 +80,7 @@ describe('sektion som animeras in', () => {
 
   it('markeras som synlig när den korsar viewporten och slutar sedan observera', async () => {
     prefersReducedMotion(false);
+    placeSection('below-fold');
     const observer = stubIntersectionObserver();
     const section = renderSection();
 
@@ -79,6 +91,14 @@ describe('sektion som animeras in', () => {
     ).toHaveAttribute('data-reveal', 'visible');
     expect(section).toHaveAttribute('data-reveal', 'visible');
     expect(observer.disconnected).toBe(true);
+  });
+
+  it('är synlig direkt när den redan syns vid laddning, så att den inte fördröjer LCP', () => {
+    prefersReducedMotion(false);
+    placeSection('in-view');
+    stubIntersectionObserver();
+    const section = renderSection();
+    expect(section).toHaveAttribute('data-reveal', 'visible');
   });
 
   it('är synlig direkt vid reducerad rörelse', () => {
