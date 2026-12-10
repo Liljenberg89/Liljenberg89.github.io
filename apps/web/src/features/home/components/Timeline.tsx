@@ -40,7 +40,7 @@ export function Timeline({ entries }: TimelineProps) {
   const sorted = [...entries].sort(compareNewestFirst);
 
   return (
-    <ol className="ml-1 grid gap-6 border-l-2 border-border-strong pl-5">
+    <ol className="timeline ml-1 grid gap-6 pl-5">
       {sorted.map((entry) => (
         <li
           key={`${entry.kind}-${entry.title}-${entry.start}`}

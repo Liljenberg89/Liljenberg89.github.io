@@ -84,7 +84,7 @@ export function ProjectCard({ project, assetBase }: ProjectCardProps) {
         </ul>
         {stats && (stats.stars > 0 || stats.language) && (
           <p
-            className="flex flex-wrap gap-3 text-sm text-text-muted"
+            className="flex flex-wrap gap-3 text-sm text-text-muted tabular-nums"
             data-testid="project-stats"
           >
             {stats.stars > 0 && (

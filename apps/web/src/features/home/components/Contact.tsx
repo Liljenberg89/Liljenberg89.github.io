@@ -64,7 +64,7 @@ export function Contact({ email, githubUrl, linkedinUrl }: ContactProps) {
       </div>
       {/* Last, and one line tall even when empty, so nothing moves when a message appears. */}
       <p
-        className="min-h-line text-sm text-text-muted"
+        className="min-h-line-sm text-sm text-text-muted"
         role="status"
         aria-live="polite"
       >

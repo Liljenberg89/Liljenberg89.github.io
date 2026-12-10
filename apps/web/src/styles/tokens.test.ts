@@ -69,6 +69,7 @@ const PAIRS: readonly [foreground: string, background: string, min: number][] =
     ['--ds-color-accent', '--ds-color-bg', TEXT],
     ['--ds-color-accent', '--ds-color-surface', TEXT],
     ['--ds-color-accent-hover', '--ds-color-bg', TEXT],
+    ['--ds-color-accent-hover', '--ds-color-surface', TEXT],
     ['--ds-color-on-accent', '--ds-color-accent', TEXT],
     ['--ds-color-on-accent', '--ds-color-accent-hover', TEXT],
     ['--ds-color-focus', '--ds-color-bg', NON_TEXT],

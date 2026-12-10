@@ -6,7 +6,7 @@ export function ErrorPage() {
   console.error(error);
 
   return (
-    <main className={pageClass}>
+    <main className={`${pageClass} content-start gap-4`}>
       <title>Something went wrong | Filip Liljenberg</title>
       <h1>Something went wrong</h1>
       <p>

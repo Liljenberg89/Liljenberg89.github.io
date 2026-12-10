@@ -9,7 +9,7 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ sections, activeId = null }: SiteHeaderProps) {
   return (
-    <header className="sticky top-0 z-header flex min-h-header items-center border-b border-border bg-bg supports-[backdrop-filter]:bg-header-bg supports-[backdrop-filter]:backdrop-blur-header supports-[backdrop-filter]:backdrop-saturate-180">
+    <header className="site-header sticky top-0 z-header flex min-h-header items-center border-b border-border">
       <div className="mx-auto flex w-full max-w-content items-center gap-3 px-3 md:px-5">
         <nav aria-label="Main" className="flex-1">
           <ul className="flex flex-wrap gap-x-4 text-sm font-medium">

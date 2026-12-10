@@ -127,7 +127,7 @@ export const content = contentSchema.parse({
     {
       title: 'VM-tipparen',
       description:
-        'A prediction game for football championships with friends, in progress for EURO 2028. Each player predicts the whole tournament once: every group match, a knockout bracket built from their own predicted group tables, and the top scorer, and the same prediction counts in every league they join. The group-table and bracket engine follows UEFA\x27s tiebreak rules and is tested against EURO 2024.',
+        'A prediction game for football championships with friends, in progress for EURO 2028. Each player predicts the whole tournament once, for every league they join. The bracket engine follows UEFA\x27s tiebreak rules and is tested against EURO 2024.',
       tech: [
         'TypeScript',
         'React',

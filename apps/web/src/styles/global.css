@@ -131,6 +131,24 @@
 }
 
 @layer components {
+  /*
+   * Sticky header: opaque by default, translucent with a blur where the browser
+   * supports backdrop-filter (feature query only; the literal is not a design value).
+   */
+  .site-header {
+    background: var(--ds-color-bg);
+  }
+
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .site-header {
+      background: var(--ds-color-header-bg);
+      -webkit-backdrop-filter: saturate(var(--ds-header-saturate))
+        blur(var(--ds-blur-header));
+      backdrop-filter: saturate(var(--ds-header-saturate))
+        blur(var(--ds-blur-header));
+    }
+  }
+
   /* Active section in the menu: the signature accent dot, centred under the link. */
   .nav-link::after {
     content: '';
@@ -149,6 +167,14 @@
   .nav-link[aria-current='true']::after {
     opacity: 1;
     transform: scale(1);
+  }
+
+  /* Forced colours paint backgrounds as Canvas; keep the dot in a system colour. */
+  @media (forced-colors: active) {
+    .nav-link::after {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -259,6 +285,12 @@
     }
   }
 
+  /* The line the timeline dots sit on; its width places the dots below. */
+  .timeline {
+    border-left: var(--ds-border-width-thick) solid
+      var(--ds-color-border-strong);
+  }
+
   /*
    * Timeline dot, centred on the line and on the first line of the heading.
    * Past entries get a quiet ring; the ongoing one (data-current, Timeline.tsx)
@@ -288,6 +320,14 @@
     background: var(--ds-color-accent);
   }
 
+  @media (forced-colors: active) {
+    .timeline-item[data-current]::before {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+      background: CanvasText;
+    }
+  }
+
   /*
    * Project card edge and lift (ProjectCard.tsx). The border colour lives here,
    * not in a utility, because hover and focus change it: a stronger hairline on
@@ -300,7 +340,8 @@
       border-color var(--ds-duration-lift) var(--ds-ease-out);
   }
 
-  .project-card:hover {
+  /* Only cards with a link react to hover: a card without one has nothing to click. */
+  .project-card:has(a):hover {
     border-color: var(--ds-color-border-strong);
   }
 
@@ -311,7 +352,7 @@
   @media (prefers-reduced-motion: no-preference) {
     /* Hover only where it exists, so a tapped card does not stay lifted on touch. */
     @media (hover: hover) {
-      .project-card:hover {
+      .project-card:has(a):hover {
         translate: 0 var(--ds-lift-offset);
       }
     }

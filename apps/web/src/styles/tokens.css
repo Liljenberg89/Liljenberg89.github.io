@@ -18,6 +18,7 @@
  *   accent / bg                    7.78     5.50    4.5
  *   accent / surface               7.23     5.05    4.5
  *   accent-hover / bg             10.15     7.35    4.5
+ *   accent-hover / surface         9.43     6.75    4.5
  *   on-accent / accent             7.78     5.69    4.5
  *   on-accent / accent-hover      10.15     7.61    4.5
  *   focus / bg                     7.78     5.50    3
@@ -44,7 +45,7 @@
   /* Text on accent-coloured surfaces (primary button, selection). */
   --ds-color-on-accent: light-dark(#ffffff, #0b0a09);
   --ds-color-focus: var(--ds-color-accent);
-  /* Decorative edges: cards, header, pills, section rules. */
+  /* Decorative edges: cards, header, tags, section rules. */
   --ds-color-border: light-dark(#dbd6ce, #38342f);
   /* Edges that carry meaning (timeline, button outline): at least 3:1. */
   --ds-color-border-strong: light-dark(#8a837a, #726c64);
@@ -113,6 +114,8 @@
     inset 0 1px 0 var(--ds-shadow-highlight), 0 1px 2px var(--ds-shadow-color),
     0 12px 32px -16px var(--ds-shadow-color);
   --ds-blur-header: 12px;
+  /* Colour boost behind the translucent header, so content under it stays readable. */
+  --ds-header-saturate: 180%;
 
   /* Focus: a gap in the background colour keeps the ring visible on accent-coloured buttons. */
   --ds-focus-gap: 2px;
@@ -163,7 +166,7 @@
   --ds-nav-indicator-size: 0.3125rem;
   --ds-photo-size: 10rem;
   /* One line of body text, so a live status message does not shift the layout. */
-  --ds-line-box: calc(var(--ds-font-size-md) * var(--ds-line-height));
+  --ds-line-box-sm: calc(var(--ds-font-size-sm) * var(--ds-line-height));
   /* The signature dot ("here and now"): timeline entries and the featured project. */
   --ds-dot-size: 0.625rem;
   /* How much of the language colour tints the generated project art. */

@@ -64,7 +64,7 @@
   --spacing-icon: var(--ds-icon-size);
   --spacing-photo: var(--ds-photo-size);
   --spacing-header: var(--ds-header-height);
-  --spacing-line: var(--ds-line-box);
+  --spacing-line-sm: var(--ds-line-box-sm);
   --spacing-dot: var(--ds-dot-size);
 
   --container-content: var(--ds-content-width);
