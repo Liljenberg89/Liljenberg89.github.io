@@ -1,3 +1,4 @@
+import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 import { spaFallback } from './scripts/spa-fallback.ts';
@@ -12,7 +13,7 @@ if (!/^(\/[\w.-]+)*$/.test(basePath)) {
 
 export default defineConfig({
   base: `${basePath}/`,
-  plugins: [react(), spaFallback()],
+  plugins: [react(), tailwindcss(), spaFallback()],
   test: {
     environment: 'jsdom',
     setupFiles: ['src/test/setup.ts'],

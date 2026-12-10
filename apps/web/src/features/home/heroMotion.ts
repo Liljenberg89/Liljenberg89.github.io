@@ -2,7 +2,7 @@
  * Motion for the hero spotlight (HeroField.tsx). Two modes:
  *
  * - pointer: a fine pointer moved recently; --pointer-x/-y are set in px.
- * - drift: no pointer, or it has rested for --hero-drift-delay. The spotlight
+ * - drift: no pointer, or it has rested for --ds-hero-drift-delay. The spotlight
  *   follows a Lissajous curve; JS writes --drift-x/-y in [-1, 1] and CSS maps
  *   them into the hero (tokens.css decides where, away from the text on
  *   narrow screens).

@@ -48,6 +48,14 @@ describe('Timeline', () => {
     expect(middle).not.toHaveTextContent('Present');
   });
 
+  it('markerar bara den pågående posten som aktuell', () => {
+    render(<Timeline entries={entries} />);
+    const current = renderedItems().map((item) =>
+      item.hasAttribute('data-current'),
+    );
+    expect(current).toEqual([true, false, false]);
+  });
+
   it('märker upp datumen med <time dateTime>', () => {
     const { container } = render(<Timeline entries={entries} />);
     const times = [...container.querySelectorAll('time')].map((time) => [

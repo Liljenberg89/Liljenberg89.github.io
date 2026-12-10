@@ -6,10 +6,10 @@ import { usePrefersReducedMotion } from '../usePrefersReducedMotion';
  * Signature element behind the hero text: a dot grid where a spotlight of
  * accent-coloured dots follows the pointer, and drifts on its own when there
  * is none (heroMotion.ts). JS only writes CSS custom properties (at most once
- * per frame); the easing is a CSS transition and the lit dots breathe with a
- * CSS animation. Decorative, so hidden from assistive technology.
+ * per frame); the easing is a CSS transition. Decorative, so hidden from
+ * assistive technology.
  *
- * Paused (no listener, no frames, no animation) while scrolled out of view.
+ * Paused (no listener, no frames) while scrolled out of view.
  * With prefers-reduced-motion the spotlight stays at its CSS default position.
  */
 
@@ -20,7 +20,7 @@ const DOT_RADIUS = 1.25;
 
 // Only a mouse or pen gets the follow-the-pointer mode; touch always drifts.
 const FINE_POINTER = '(hover: hover) and (pointer: fine)';
-// Fallbacks if the tokens (--hero-drift-delay/-period in tokens.css) are missing.
+// Fallbacks if the tokens (--ds-hero-drift-delay/-period in tokens.css) are missing.
 const DEFAULT_IDLE_MS = 5000;
 const DEFAULT_PERIOD_MS = 40000;
 
@@ -59,8 +59,12 @@ export function HeroField() {
 
     const motion = createHeroMotion(field, {
       finePointer: window.matchMedia(FINE_POINTER).matches,
-      idleMs: readDuration(field, '--hero-drift-delay', DEFAULT_IDLE_MS),
-      periodMs: readDuration(field, '--hero-drift-period', DEFAULT_PERIOD_MS),
+      idleMs: readDuration(field, '--ds-hero-drift-delay', DEFAULT_IDLE_MS),
+      periodMs: readDuration(
+        field,
+        '--ds-hero-drift-period',
+        DEFAULT_PERIOD_MS,
+      ),
     });
 
     if (!('IntersectionObserver' in window)) {

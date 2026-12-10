@@ -1,0 +1,90 @@
+/*
+ * Tailwind theme. Every value points at a token in tokens.css; `--*: initial`
+ * turns off Tailwind's default palette and scales, so only these classes exist.
+ * `inline` makes utilities read the token where they are used, so the theme
+ * switch (light-dark() in tokens.css) keeps working.
+ *
+ * Spacing follows the project's own scale, not Tailwind's 4 px steps:
+ * p-0 0, p-1 4px, p-2 8px, p-3 16px, p-4 24px, p-5 32px, p-6 48px, p-7 64px, p-8 96px.
+ */
+@theme inline {
+  --*: initial;
+
+  /* Media queries cannot read variables; these match the @media rules in global.css. */
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+
+  --color-bg: var(--ds-color-bg);
+  --color-surface: var(--ds-color-surface);
+  --color-text: var(--ds-color-text);
+  --color-text-muted: var(--ds-color-text-muted);
+  --color-accent: var(--ds-color-accent);
+  --color-accent-hover: var(--ds-color-accent-hover);
+  --color-on-accent: var(--ds-color-on-accent);
+  --color-focus: var(--ds-color-focus);
+  --color-border: var(--ds-color-border);
+  --color-border-strong: var(--ds-color-border-strong);
+  --color-header-bg: var(--ds-color-header-bg);
+
+  --font-sans: var(--ds-font-sans);
+  --font-display: var(--ds-font-display);
+
+  --text-xs: var(--ds-font-size-xs);
+  --text-sm: var(--ds-font-size-sm);
+  --text-md: var(--ds-font-size-md);
+  --text-lg: var(--ds-font-size-lg);
+  --text-xl: var(--ds-font-size-xl);
+  --text-2xl: var(--ds-font-size-2xl);
+  --text-display: var(--ds-font-size-display);
+
+  --font-weight-regular: var(--ds-font-weight-regular);
+  --font-weight-medium: var(--ds-font-weight-medium);
+  --font-weight-semibold: var(--ds-font-weight-semibold);
+
+  --leading-body: var(--ds-line-height);
+  --leading-heading: var(--ds-line-height-heading);
+  --leading-display: var(--ds-line-height-display);
+
+  --tracking-display: var(--ds-letter-spacing-display);
+  --tracking-heading: var(--ds-letter-spacing-heading);
+  --tracking-normal: var(--ds-letter-spacing-normal);
+
+  --spacing-0: var(--ds-space-0);
+  --spacing-1: var(--ds-space-1);
+  --spacing-2: var(--ds-space-2);
+  --spacing-3: var(--ds-space-3);
+  --spacing-4: var(--ds-space-4);
+  --spacing-5: var(--ds-space-5);
+  --spacing-6: var(--ds-space-6);
+  --spacing-7: var(--ds-space-7);
+  --spacing-8: var(--ds-space-8);
+  --spacing-section: var(--ds-space-section);
+  /* Sizes, used with w-, h-, size-, min-h- and max-w-. */
+  --spacing-tap: var(--ds-tap-target);
+  --spacing-icon: var(--ds-icon-size);
+  --spacing-photo: var(--ds-photo-size);
+  --spacing-header: var(--ds-header-height);
+  --spacing-line-sm: var(--ds-line-box-sm);
+  --spacing-dot: var(--ds-dot-size);
+
+  --container-content: var(--ds-content-width);
+  --container-measure: var(--ds-measure);
+
+  --radius-sm: var(--ds-radius-sm);
+  --radius-md: var(--ds-radius-md);
+  --radius-lg: var(--ds-radius-lg);
+  --radius-full: var(--ds-radius-full);
+
+  --shadow-sm: var(--ds-shadow-sm);
+  --shadow-md: var(--ds-shadow-md);
+
+  --blur-header: var(--ds-blur-header);
+  --ease-out: var(--ds-ease-out);
+
+  /* transition-colors and friends use these when no duration or easing class is given. */
+  --default-transition-duration: var(--ds-duration-fast);
+  --default-transition-timing-function: var(--ds-ease-out);
+
+  --z-index-header: var(--ds-z-header);
+  --z-index-skip-link: var(--ds-z-skip-link);
+}

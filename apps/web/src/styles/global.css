@@ -1,289 +1,115 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+/*
+ * Base styles and the effects that utility classes cannot express. Layout,
+ * spacing, colour and type on single elements live as Tailwind classes in the
+ * components. Every value here comes from tokens.css.
+ *
+ * Rules sit in Tailwind's layers, so a utility class on an element always wins
+ * over them: base < components < utilities.
+ */
 
-* {
-  margin: 0;
-}
+@layer base {
+  html {
+    background: var(--ds-color-bg);
+    scroll-behavior: smooth;
+    /* Extra space: the menu can wrap to two lines on narrow screens. */
+    scroll-padding-top: calc(var(--ds-header-height) + var(--ds-space-5));
+  }
 
-html {
-  background: var(--color-bg);
-  scroll-behavior: smooth;
-  /* Extra space: the menu can wrap to two lines on narrow screens. */
-  scroll-padding-top: calc(var(--header-height) + var(--space-5));
-}
+  body {
+    min-height: 100vh;
+    background: var(--ds-color-bg);
+    color: var(--ds-color-text);
+    font-family: var(--ds-font-sans);
+    font-size: var(--ds-font-size-md);
+    line-height: var(--ds-line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-body {
-  min-height: 100vh;
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-sans);
-  font-size: var(--font-size-md);
-  line-height: var(--line-height);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  ::selection {
+    background: var(--ds-color-accent);
+    color: var(--ds-color-on-accent);
+  }
 
-::selection {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-}
+  h1,
+  h2,
+  h3 {
+    font-family: var(--ds-font-display);
+    /* Hierarchy through size, not weight. */
+    font-weight: var(--ds-font-weight-medium);
+    line-height: var(--ds-line-height-heading);
+    letter-spacing: var(--ds-letter-spacing-heading);
+    text-wrap: balance;
+  }
 
-img,
-svg,
-video {
-  display: block;
-  max-width: 100%;
-}
+  h1 {
+    font-size: var(--ds-font-size-display);
+    line-height: var(--ds-line-height-display);
+    letter-spacing: var(--ds-letter-spacing-display);
+  }
 
-/* Typography */
+  h2 {
+    font-size: var(--ds-font-size-2xl);
+  }
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-display);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--line-height-heading);
-  letter-spacing: var(--letter-spacing-heading);
-  text-wrap: balance;
-}
+  h3 {
+    font-size: var(--ds-font-size-lg);
+  }
 
-h1 {
-  font-size: var(--font-size-display);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-display);
-  letter-spacing: var(--letter-spacing-display);
-}
+  p {
+    text-wrap: pretty;
+  }
 
-h2 {
-  font-size: var(--font-size-2xl);
-}
+  a {
+    color: var(--ds-color-accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.2em;
+    transition: color var(--ds-duration-fast) var(--ds-ease-out);
+  }
 
-h3 {
-  font-size: var(--font-size-lg);
-}
+  a:hover {
+    color: var(--ds-color-accent-hover);
+  }
 
-p {
-  text-wrap: pretty;
-}
+  :focus-visible {
+    /* Transparent, not none: forced-colors mode removes box-shadow but shows the outline. */
+    outline: var(--ds-focus-outline-width) solid transparent;
+    box-shadow: var(--ds-focus-ring);
+    border-radius: var(--ds-radius-sm);
+  }
 
-a {
-  color: var(--color-accent);
-  text-decoration-thickness: from-font;
-  text-underline-offset: 0.2em;
-  transition: color var(--duration-fast) var(--ease-out);
-}
-
-a:hover {
-  color: var(--color-accent-hover);
-}
-
-:focus-visible {
-  /* Transparent, not none: forced-colors mode removes box-shadow but shows the outline. */
-  outline: var(--focus-outline-width) solid transparent;
-  box-shadow: var(--focus-ring);
-  border-radius: var(--radius-sm);
-}
-
-/* Standard visually-hidden pattern: the 1px literals are part of the technique, not design values. */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* Layout */
-
-.page {
-  max-width: var(--content-width);
-  margin-inline: auto;
-  padding: var(--space-5) var(--space-3) var(--space-section);
-  display: grid;
-}
-
-/* 48rem = 768 px */
-@media (min-width: 48rem) {
-  .page {
-    padding-inline: var(--space-5);
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-.page:focus,
-.page:focus-visible {
-  outline: none;
-  box-shadow: none;
+/* Grids whose columns depend on a minimum width token. */
+@utility grid-cols-skills {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--ds-skill-group-min)), 1fr)
+  );
 }
 
-.skip-link {
-  position: absolute;
-  top: var(--space-2);
-  left: var(--space-2);
-  z-index: var(--z-skip-link);
-  padding: var(--space-2) var(--space-3);
-  background: var(--color-surface);
-  border: var(--border-width) solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  color: var(--color-text);
-  transform: translateY(-200%);
-}
-
-.skip-link:focus {
-  transform: none;
-}
-
-/* Header */
-
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: var(--z-header);
-  min-height: var(--header-height);
-  display: flex;
-  align-items: center;
-  background: var(--color-bg);
-  border-bottom: var(--border-width) solid var(--color-border);
-}
-
-/* Feature query only; the literal is not a design value. */
-@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  .site-header {
-    background: var(--color-header-bg);
-    -webkit-backdrop-filter: saturate(1.8) blur(var(--blur-header));
-    backdrop-filter: saturate(1.8) blur(var(--blur-header));
-  }
-}
-
-.site-header-inner {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  width: 100%;
-  max-width: var(--content-width);
-  margin-inline: auto;
-  padding: 0 var(--space-3);
-}
-
-@media (min-width: 48rem) {
-  .site-header-inner {
-    padding-inline: var(--space-5);
-  }
-}
-
-.site-header-inner > nav {
-  flex: 1;
-}
-
-.site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-4);
-  padding: 0;
-  list-style: none;
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-}
-
-.theme-toggle {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: var(--tap-target);
-  height: var(--tap-target);
-  padding: 0;
-  border: var(--border-width) solid transparent;
-  border-radius: var(--radius-full);
-  background: transparent;
-  color: var(--color-text-muted);
-  cursor: pointer;
-  transition:
-    color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out);
-}
-
-.theme-toggle:hover {
-  border-color: var(--color-border-strong);
-  color: var(--color-text);
-}
-
-.theme-toggle:focus-visible {
-  border-radius: var(--radius-full);
-}
-
-.theme-toggle svg {
-  width: var(--icon-size);
-  height: var(--icon-size);
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.site-nav a {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap-target);
-  color: var(--color-text-muted);
-  text-decoration: none;
-}
-
-.site-nav a:hover,
-.site-nav a[aria-current='true'] {
-  color: var(--color-text);
-}
-
-/* Active section: an accent underline that grows out from the centre. */
-.site-nav a::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  bottom: var(--nav-indicator-inset);
-  height: var(--border-width-thick);
-  border-radius: var(--radius-full);
-  background: var(--color-accent);
-  opacity: 0;
-  transform: scaleX(0);
-}
-
-.site-nav a[aria-current='true']::after {
-  opacity: 1;
-  transform: scaleX(1);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .site-nav a {
-    transition: color var(--duration-fast) var(--ease-out);
-  }
-
-  .site-nav a::after {
-    transition:
-      opacity var(--duration-indicator) var(--ease-out),
-      transform var(--duration-indicator) var(--ease-out);
-  }
-}
-
-/* Hero. Positioned and isolated so the signature element (T11) can sit behind the text. */
-
-.hero {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  gap: var(--space-4);
-  align-content: center;
-  padding-block: var(--space-section);
+@utility grid-cols-projects {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, var(--ds-project-card-min)), 1fr)
+  );
 }
 
 /*
  * Signature element (HeroField.tsx). JS sets --pointer-x/-y; registering them
  * lets the spotlight ease after the pointer with a plain transition, which the
- * reduced-motion rule at the end of this file also switches off.
+ * reduced-motion rule above also switches off.
  * Masks only read alpha, so any opaque token colour works as the mask colour.
  */
 @property --pointer-x {
@@ -298,577 +124,257 @@ a:hover {
   initial-value: 35%;
 }
 
-.hero-field {
-  --pointer-x: var(--hero-spot-x);
-  --pointer-y: var(--hero-spot-y);
-  position: absolute;
-  inset: 0;
-  z-index: var(--z-behind);
-  pointer-events: none;
-  /* On the container, so both the base and the lit dots fade out at the edges. */
-  mask-image: radial-gradient(
-    ellipse at var(--hero-fade-x) var(--hero-fade-y),
-    var(--color-text),
-    transparent var(--hero-fade-reach)
-  );
-  transition:
-    --pointer-x var(--duration-trail) var(--ease-out),
-    --pointer-y var(--duration-trail) var(--ease-out);
-}
-
-.hero-field > svg {
-  position: absolute;
-  inset: 0;
-}
-
-.hero-field-dots {
-  fill: var(--color-border);
-}
-
-/*
- * Gliding back into the drift can start far from the pointer, so it eases in
- * slower than the pointer trail. The pointer still takes over at --duration-trail.
- */
-.hero-field[data-drift] {
-  transition-duration: var(--duration-drift-ease);
-}
-
-/* No pointer: JS writes --drift-x/-y in [-1, 1]; the drift box is in tokens.css. */
-.hero-field[data-drift] {
-  --pointer-x: calc(
-    var(--hero-spot-x) + var(--hero-drift-reach-x) * var(--drift-x, 0)
-  );
-  --pointer-y: calc(
-    var(--hero-spot-y) + var(--hero-drift-reach-y) * var(--drift-y, 0)
-  );
-}
-
-.hero-field-lit {
-  fill: var(--color-accent);
-  mask-image: radial-gradient(
-    circle var(--hero-spot-size) at var(--pointer-x) var(--pointer-y),
-    var(--color-text),
-    transparent
-  );
-}
-
-/* The lit dots breathe, only while the field is in view (data-active). */
-@keyframes hero-breathe {
-  to {
-    opacity: var(--hero-breathe-min);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-field[data-active] .hero-field-lit {
-    animation: hero-breathe var(--duration-breathe) ease-in-out infinite
-      alternate;
-  }
-}
-
-/*
- * Load cascade for the hero rows. Only translate, never opacity, so the h1 is
- * painted at once and LCP is not delayed. Total: 3 staggers + one row.
- */
-[data-intro='1'] {
-  --intro-step: 1;
-}
-
-[data-intro='2'] {
-  --intro-step: 2;
-}
-
-[data-intro='3'] {
-  --intro-step: 3;
-}
-
 @keyframes hero-intro {
   from {
-    translate: 0 var(--intro-offset);
+    translate: 0 var(--ds-intro-offset);
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .hero [data-intro] {
-    animation: hero-intro var(--duration-intro) var(--ease-out)
-      calc(var(--intro-stagger) * var(--intro-step, 0)) backwards;
-  }
-}
-
-.hero-title {
-  font-family: var(--font-display);
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-heading);
-  letter-spacing: var(--letter-spacing-heading);
-}
-
-.hero-tagline {
-  max-width: var(--measure);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-lg);
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-top: var(--space-3);
-}
-
-/* Buttons */
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--tap-target);
-  padding: 0 var(--space-4);
-  border: var(--border-width) solid var(--color-border-strong);
-  border-radius: var(--radius-full);
-  background: transparent;
-  color: var(--color-text);
-  font: inherit;
-  font-weight: var(--font-weight-medium);
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
-}
-
-.button:hover {
-  background: var(--color-surface);
-  border-color: var(--color-text);
-  color: var(--color-text);
-}
-
-.button:focus-visible {
-  border-radius: var(--radius-full);
-}
-
-.button-primary {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-on-accent);
-}
-
-.button-primary:hover {
-  background: var(--color-accent-hover);
-  border-color: var(--color-accent-hover);
-  color: var(--color-on-accent);
-}
-
-/* Sections */
-
-.section {
-  display: grid;
-  gap: var(--space-5);
-  padding-block: var(--space-section) 0;
-}
-
-/*
- * Scroll reveal. Only sections that JS marked "pending" are hidden, so the
- * content stays visible without IntersectionObserver or with reduced motion.
- */
-@media (prefers-reduced-motion: no-preference) {
-  .section[data-reveal] {
-    transition:
-      opacity var(--duration-reveal) var(--ease-out),
-      translate var(--duration-reveal) var(--ease-out);
+@layer components {
+  /*
+   * Sticky header: opaque by default, translucent with a blur where the browser
+   * supports backdrop-filter (feature query only; the literal is not a design value).
+   */
+  .site-header {
+    background: var(--ds-color-bg);
   }
 
-  .section[data-reveal='pending'] {
-    opacity: 0;
-    translate: 0 var(--reveal-offset);
-  }
-}
-
-/* Never print a section blank just because it was not scrolled into view. */
-@media print {
-  .section[data-reveal='pending'] {
-    opacity: 1;
-    translate: none;
-  }
-}
-
-.section > h2 {
-  padding-top: var(--space-5);
-  border-top: var(--border-width) solid var(--color-border);
-}
-
-.about {
-  display: grid;
-  gap: var(--space-5);
-  align-items: start;
-}
-
-.about p {
-  font-size: var(--font-size-lg);
-}
-
-.about-photo {
-  width: var(--photo-size);
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: var(--radius-lg);
-}
-
-@media (min-width: 48rem) {
-  .about:has(.about-photo) {
-    grid-template-columns: auto 1fr;
-  }
-}
-
-/* Timeline */
-
-.timeline {
-  display: grid;
-  gap: var(--space-6);
-  margin-left: var(--space-1);
-  padding-left: var(--space-5);
-  border-left: var(--border-width-thick) solid var(--color-border-strong);
-  list-style: none;
-}
-
-.timeline-item {
-  position: relative;
-  display: grid;
-  gap: var(--space-1);
-}
-
-/* Decorative dot, centred on the line and on the first line of the heading. */
-.timeline-item::before {
-  content: '';
-  position: absolute;
-  top: calc(
-    var(--font-size-lg) * var(--line-height-heading) / 2 - var(--timeline-dot) /
-      2
-  );
-  left: calc(
-    -1 * var(--space-5) - var(--border-width-thick) / 2 - var(--timeline-dot) /
-      2
-  );
-  width: var(--timeline-dot);
-  height: var(--timeline-dot);
-  border-radius: var(--radius-full);
-  background: var(--color-accent);
-  box-shadow: 0 0 0 var(--space-1) var(--color-bg);
-}
-
-.timeline-meta,
-.timeline-dates {
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-}
-
-.timeline-dates {
-  font-variant-numeric: tabular-nums;
-}
-
-.timeline-item p:last-child:not(.timeline-dates) {
-  margin-top: var(--space-2);
-}
-
-/* Skills */
-
-.skill-groups {
-  display: grid;
-  gap: var(--space-5);
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(100%, var(--skill-group-min)), 1fr)
-  );
-}
-
-.skill-group {
-  display: grid;
-  gap: var(--space-3);
-  align-content: start;
-}
-
-.skill-group h3 {
-  font-family: var(--font-sans);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-label);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
-.skill-list,
-.project-tech {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  padding: 0;
-  list-style: none;
-}
-
-.skill-list li,
-.project-tech li {
-  padding: var(--space-1) var(--space-3);
-  background: var(--color-surface);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-full);
-  font-size: var(--font-size-sm);
-}
-
-/* Projects */
-
-.project-list {
-  display: grid;
-  gap: var(--space-4);
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(min(100%, var(--project-card-min)), 1fr)
-  );
-  padding: 0;
-  list-style: none;
-}
-
-.project-list > li:has(.project-card-featured) {
-  grid-column: 1 / -1;
-}
-
-.project-card {
-  /* Contains the glow layers below, behind the content but above the background. */
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-rows: auto 1fr;
-  height: 100%;
-  overflow: hidden;
-  background: var(--color-surface);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-  transition:
-    translate var(--duration-lift) var(--ease-out),
-    border-color var(--duration-lift) var(--ease-out);
-}
-
-/* Lift on hover, and when a link inside the card has keyboard focus. */
-.project-card:hover,
-.project-card:has(:focus-visible) {
-  border-color: var(--color-accent);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  /* Hover only where it exists, so a tapped card does not stay lifted on touch. */
-  @media (hover: hover) {
-    .project-card:hover {
-      translate: 0 var(--lift-offset);
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .site-header {
+      background: var(--ds-color-header-bg);
+      -webkit-backdrop-filter: saturate(var(--ds-header-saturate))
+        blur(var(--ds-blur-header));
+      backdrop-filter: saturate(var(--ds-header-saturate))
+        blur(var(--ds-blur-header));
     }
+  }
+
+  /* Active section in the menu: the signature accent dot, centred under the link. */
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: var(--ds-nav-indicator-inset);
+    width: var(--ds-nav-indicator-size);
+    height: var(--ds-nav-indicator-size);
+    border-radius: var(--ds-radius-full);
+    background: var(--ds-color-accent);
+    translate: -50% 0;
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  .nav-link[aria-current='true']::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Forced colours paint backgrounds as Canvas; keep the dot in a system colour. */
+  @media (forced-colors: active) {
+    .nav-link::after {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-link::after {
+      transition:
+        opacity var(--ds-duration-indicator) var(--ds-ease-out),
+        transform var(--ds-duration-indicator) var(--ds-ease-out);
+    }
+  }
+
+  .hero-field {
+    --pointer-x: var(--ds-hero-spot-x);
+    --pointer-y: var(--ds-hero-spot-y);
+    position: absolute;
+    inset: 0;
+    z-index: var(--ds-z-behind);
+    pointer-events: none;
+    /* On the container, so both the base and the lit dots fade out at the edges. */
+    mask-image: radial-gradient(
+      ellipse at var(--ds-hero-fade-x) var(--ds-hero-fade-y),
+      var(--ds-color-text),
+      transparent var(--ds-hero-fade-reach)
+    );
+    transition:
+      --pointer-x var(--ds-duration-trail) var(--ds-ease-out),
+      --pointer-y var(--ds-duration-trail) var(--ds-ease-out);
+  }
+
+  .hero-field > svg {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-field-dots {
+    fill: var(--ds-color-border);
+  }
+
+  /*
+   * No pointer: JS writes --drift-x/-y in [-1, 1]; the drift box is in tokens.css.
+   * Gliding back into the drift can start far from the pointer, so it eases in
+   * slower than the pointer trail. The pointer still takes over at --ds-duration-trail.
+   */
+  .hero-field[data-drift] {
+    transition-duration: var(--ds-duration-drift-ease);
+    --pointer-x: calc(
+      var(--ds-hero-spot-x) + var(--ds-hero-drift-reach-x) * var(--drift-x, 0)
+    );
+    --pointer-y: calc(
+      var(--ds-hero-spot-y) + var(--ds-hero-drift-reach-y) * var(--drift-y, 0)
+    );
+  }
+
+  .hero-field-lit {
+    fill: var(--ds-color-accent);
+    mask-image: radial-gradient(
+      circle var(--ds-hero-spot-size) at var(--pointer-x) var(--pointer-y),
+      var(--ds-color-text),
+      transparent
+    );
+  }
+
+  /*
+   * Load cascade for the hero rows (Hero.tsx). Only translate, never opacity,
+   * so the h1 is painted at once and LCP is not delayed. Total: 3 staggers + one row.
+   */
+  [data-intro='1'] {
+    --intro-step: 1;
+  }
+
+  [data-intro='2'] {
+    --intro-step: 2;
+  }
+
+  [data-intro='3'] {
+    --intro-step: 3;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-intro] {
+      animation: hero-intro var(--ds-duration-intro) var(--ds-ease-out)
+        calc(var(--ds-intro-stagger) * var(--intro-step, 0)) backwards;
+    }
+  }
+
+  /*
+   * Scroll reveal (Section.tsx). Only sections that JS marked "pending" are
+   * hidden, so the content stays visible without IntersectionObserver or with
+   * reduced motion.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal] {
+      transition:
+        opacity var(--ds-duration-reveal) var(--ds-ease-out),
+        translate var(--ds-duration-reveal) var(--ds-ease-out);
+    }
+
+    [data-reveal='pending'] {
+      opacity: 0;
+      translate: 0 var(--ds-reveal-offset);
+    }
+  }
+
+  /* Never print a section blank just because it was not scrolled into view. */
+  @media print {
+    [data-reveal='pending'] {
+      opacity: 1;
+      translate: none;
+    }
+  }
+
+  /* The line the timeline dots sit on; its width places the dots below. */
+  .timeline {
+    border-left: var(--ds-border-width-thick) solid
+      var(--ds-color-border-strong);
+  }
+
+  /*
+   * Timeline dot, centred on the line and on the first line of the heading.
+   * Past entries get a quiet ring; the ongoing one (data-current, Timeline.tsx)
+   * gets the filled accent dot. Decorative: "Present" says the same in text.
+   */
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    top: calc(
+      var(--ds-font-size-lg) * var(--ds-line-height-heading) / 2 -
+        var(--ds-dot-size) / 2
+    );
+    left: calc(
+      -1 * var(--ds-space-5) - var(--ds-border-width-thick) / 2 -
+        var(--ds-dot-size) / 2
+    );
+    width: var(--ds-dot-size);
+    height: var(--ds-dot-size);
+    border: var(--ds-border-width-thick) solid var(--ds-color-border-strong);
+    border-radius: var(--ds-radius-full);
+    background: var(--ds-color-bg);
+    box-shadow: 0 0 0 var(--ds-space-1) var(--ds-color-bg);
+  }
+
+  .timeline-item[data-current]::before {
+    border-color: var(--ds-color-accent);
+    background: var(--ds-color-accent);
+  }
+
+  @media (forced-colors: active) {
+    .timeline-item[data-current]::before {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+      background: CanvasText;
+    }
+  }
+
+  /*
+   * Project card edge and lift (ProjectCard.tsx). The border colour lives here,
+   * not in a utility, because hover and focus change it: a stronger hairline on
+   * hover, the focus colour when a link inside has keyboard focus.
+   */
+  .project-card {
+    border: var(--ds-border-width) solid var(--ds-color-border);
+    transition:
+      translate var(--ds-duration-lift) var(--ds-ease-out),
+      border-color var(--ds-duration-lift) var(--ds-ease-out);
+  }
+
+  /* Only cards with a link react to hover: a card without one has nothing to click. */
+  .project-card:has(a):hover {
+    border-color: var(--ds-color-border-strong);
   }
 
   .project-card:has(:focus-visible) {
-    translate: 0 var(--lift-offset);
-  }
-}
-
-/*
- * Glow following the pointer (useCardGlow writes --glow-x/-y). ::before is a
- * faint wash under the content; ::after lights a ring along the card's inner
- * edge, strongest nearest the pointer. Only opacity is animated.
- */
-.project-card::before,
-.project-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity var(--duration-lift) var(--ease-out);
-}
-
-.project-card::before {
-  z-index: var(--z-behind);
-  background: radial-gradient(
-    circle var(--card-glow-size) at var(--glow-x, 50%) var(--glow-y, 50%),
-    color-mix(
-      in srgb,
-      var(--color-accent) var(--card-glow-strength),
-      transparent
-    ),
-    transparent
-  );
-}
-
-.project-card::after {
-  padding: var(--border-width-thick);
-  background: radial-gradient(
-    circle var(--card-edge-size) at var(--glow-x, 50%) var(--glow-y, 50%),
-    var(--color-accent),
-    transparent
-  );
-  /* Keep only the padding ring: the full box minus its content box. */
-  mask:
-    linear-gradient(var(--color-text) 0 0) content-box exclude,
-    linear-gradient(var(--color-text) 0 0);
-}
-
-@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  /* The lit edge replaces the all-accent hover border; keyboard focus keeps it. */
-  .project-card:hover:not(:has(:focus-visible)) {
-    border-color: var(--color-border-strong);
+    border-color: var(--ds-color-focus);
   }
 
-  .project-card:hover::before {
-    opacity: 1;
-  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Hover only where it exists, so a tapped card does not stay lifted on touch. */
+    @media (hover: hover) {
+      .project-card:has(a):hover {
+        translate: 0 var(--ds-lift-offset);
+      }
+    }
 
-  /* Without mask-composite the ring would be a solid disc over the text. */
-  @supports (mask-composite: exclude) {
-    .project-card:hover::after {
-      opacity: 1;
+    .project-card:has(:focus-visible) {
+      translate: 0 var(--ds-lift-offset);
     }
   }
-}
 
-/* 64rem = 1024 px: below that the featured card stacks so its screenshot is not cropped to a sliver. */
-@media (min-width: 64rem) {
-  .project-card-featured {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: none;
-  }
-
-  .project-card-featured .project-media {
-    height: 100%;
-  }
-
-  .project-card-featured .project-body {
-    align-content: center;
-    padding: var(--space-6) var(--space-5);
-  }
-
-  .project-card-featured h3 {
-    font-size: var(--font-size-2xl);
-  }
-}
-
-.project-media {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
-/* Screenshots keep their top-left corner, where a page's heading usually is. */
-img.project-media {
-  object-position: left top;
-}
-
-.project-art {
-  display: grid;
-  place-items: center;
-  padding: var(--space-3);
-  background: linear-gradient(
-    135deg,
-    var(--project-color),
-    var(--color-surface)
-  );
-}
-
-.project-art span {
-  padding: var(--space-1) var(--space-3);
-  background: var(--color-bg);
-  border-radius: var(--radius-md);
-  font-family: var(--font-display);
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: var(--letter-spacing-heading);
-}
-
-.project-body {
-  display: grid;
-  gap: var(--space-3);
-  align-content: start;
-  padding: var(--space-4);
-}
-
-.project-badge {
-  /* After the h3 in the DOM (read after the title), shown above it. */
-  order: -1;
-  color: var(--color-accent);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-label);
-  text-transform: uppercase;
-}
-
-.project-stats {
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-}
-
-.project-stats,
-.project-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-.project-links {
-  font-weight: var(--font-weight-medium);
-}
-
-.project-tech li {
-  background: var(--color-bg);
-  font-size: var(--font-size-xs);
-}
-
-/* Contact */
-
-.contact {
-  display: grid;
-  gap: var(--space-4);
-  justify-items: start;
-}
-
-.contact-email {
-  font-family: var(--font-display);
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: var(--letter-spacing-heading);
-  overflow-wrap: anywhere;
-}
-
-.contact-status {
-  min-height: calc(var(--font-size-md) * var(--line-height));
-  color: var(--color-text-muted);
-}
-
-.contact-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-  padding: 0;
-  list-style: none;
-  font-weight: var(--font-weight-medium);
-}
-
-.contact-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap-target);
-}
-
-/* Readable line length for running text. */
-.about p,
-.timeline-item p,
-.project-body > p:not(.project-stats, .project-links) {
-  max-width: var(--measure);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  /*
+   * Generated art for projects without a screenshot; --project-color is set
+   * inline. A faint tint of the language colour fading into the card surface.
+   */
+  .project-art {
+    background: linear-gradient(
+      135deg,
+      color-mix(
+        in srgb,
+        var(--project-color) var(--ds-project-art-tint),
+        var(--ds-color-surface)
+      ),
+      var(--ds-color-surface)
+    );
   }
 }

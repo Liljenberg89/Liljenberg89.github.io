@@ -124,5 +124,22 @@ export const content = contentSchema.parse({
       tech: ['React', 'Vitest', 'Testing Library', 'Cypress', 'GitHub Actions'],
       repo: 'Liljenberg89/schema',
     },
+    {
+      title: 'VM-tipparen',
+      description:
+        'A prediction game for football championships with friends, in progress for EURO 2028. Each player predicts the whole tournament once, for every league they join. The bracket engine follows UEFA\x27s tiebreak rules and is tested against EURO 2024.',
+      tech: [
+        'TypeScript',
+        'React',
+        'Express',
+        'MongoDB',
+        'Better Auth',
+        'Tailwind CSS',
+      ],
+      screenshot: {
+        src: 'projects/vm-tipparen.webp',
+        alt: 'VM-tipparen start page: "Tippa EM med gänget." over a dark football pitch, with Skapa konto and Logga in buttons.',
+      },
+    },
   ],
 });

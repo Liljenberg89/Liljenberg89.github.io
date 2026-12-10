@@ -14,11 +14,13 @@ export function Section({ id, heading, children }: SectionProps) {
     <section
       ref={ref}
       id={id}
-      className="section"
+      className="grid gap-5 pt-section"
       aria-labelledby={headingId}
       data-reveal={reveal}
     >
-      <h2 id={headingId}>{heading}</h2>
+      <h2 id={headingId} className="border-t border-border pt-5">
+        {heading}
+      </h2>
       {children}
     </section>
   );

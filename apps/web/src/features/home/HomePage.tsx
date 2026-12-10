@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { pageClass } from '../../components/ui/page';
 import { content } from '../../content/content';
 import { projects } from '../../content/projects';
 import { About } from './components/About';
@@ -43,11 +44,14 @@ export function HomePage() {
 
   return (
     <>
-      <a className="skip-link" href={`#${MAIN_ID}`}>
+      <a
+        className="absolute top-2 left-2 z-skip-link rounded-md border border-border-strong bg-surface px-3 py-2 text-text not-focus:sr-only"
+        href={`#${MAIN_ID}`}
+      >
         Skip to content
       </a>
       <SiteHeader sections={sections} activeId={activeId} />
-      <main id={MAIN_ID} className="page" tabIndex={-1}>
+      <main id={MAIN_ID} className={pageClass} tabIndex={-1}>
         <Hero profile={content.profile} cvHref={cvHref} />
         {sections.map((section) => (
           <Section key={section.id} id={section.id} heading={section.heading}>
