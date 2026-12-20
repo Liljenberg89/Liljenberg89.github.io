@@ -84,4 +84,4 @@ Innehållskälla: `cv/FilipLiljenberg_CV.pdf` (lokal, ignoreras av git). `cv/Fil
 - Lägg CV-PDF:en i `apps/web/public/cv/FilipLiljenberg_CV.pdf` (eventuellt en version utan telefonnummer, se öppna frågor i PRD:n).
 - Lägg till LinkedIn-adressen om du vill visa den.
 - Skapa GitHub-repot, pusha och sätt Pages-källan till "GitHub Actions".
-- Lägg till claude-standard och fler projekt i `content.ts` när repona är städade och publika.
+- Lägg till samma-skrot och fler projekt i `content.ts` när repona är städade och publika.

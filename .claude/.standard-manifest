@@ -37,6 +37,9 @@
 .claude/skills/write-prd/SKILL.md
 .claude/trusted-packages.json
 plan/prompt.md
+scripts/auto-pilot.sh
 scripts/check-design-tokens.mjs
 scripts/check-hidden-unicode.mjs
-scripts/ralph.sh
+scripts/check-push.mjs
+scripts/natt-skift.sh
+scripts/usage-probe.mjs
