@@ -11,7 +11,7 @@ name: samma-skrot
 
 on:
   schedule:
-    - cron: "17 6 * * 1" # måndagar 07:17 svensk vintertid
+    - cron: '17 6 * * 1' # måndagar 07:17 svensk vintertid
   workflow_dispatch:
 
 permissions:
