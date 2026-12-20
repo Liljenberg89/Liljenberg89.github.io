@@ -1,9 +1,9 @@
 .claude
-plan/ralph.log
+plan/auto-pilot.log
 package-lock.json
 .lighthouseci
 
-# >>> claude-standard (hanteras av install.sh)
+# >>> samma-skrot (hanteras av install.sh)
 .claude/agents/agent-granskare.md
 .claude/agents/architect.md
 .claude/agents/backend.md
@@ -43,7 +43,10 @@ package-lock.json
 .claude/skills/write-prd/SKILL.md
 .claude/trusted-packages.json
 plan/prompt.md
+scripts/auto-pilot.sh
 scripts/check-design-tokens.mjs
 scripts/check-hidden-unicode.mjs
-scripts/ralph.sh
-# <<< claude-standard
+scripts/check-push.mjs
+scripts/natt-skift.sh
+scripts/usage-probe.mjs
+# <<< samma-skrot

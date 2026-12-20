@@ -5,7 +5,6 @@ coverage
 .env.*
 !.env.example
 *.log
-plan/ralph.log
 playwright-report
 test-results
 .DS_Store
@@ -14,3 +13,5 @@ test-results
 .claude/settings.local.json
 .claude/settings.json.bak
 .lighthouseci
+plan/auto-pilot.log
+plan/nasta-steg.md

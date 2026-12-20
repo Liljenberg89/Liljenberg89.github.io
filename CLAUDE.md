@@ -53,5 +53,5 @@ npm run build     # bygger apps/web/dist
 
 <!--
   Lägg till en rad när agenten gör samma misstag två gånger.
-  Gäller lärdomen alla projekt? Flytta den till claude-standard i stället.
+  Gäller lärdomen alla projekt? Flytta den till samma-skrot i stället.
 -->
